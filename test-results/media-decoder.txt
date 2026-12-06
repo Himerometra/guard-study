@@ -1,0 +1,13 @@
+卫戍补课媒体回放测试
+
+环境：本机 Windows，Visual C++/Windows SDK 22621 和系统 Media Foundation。输入为已有短 MP4（480×270，30.53 秒，非游戏素材）。测试没有保存解码后的图像。
+方法：通过 scripts/build-capture.ps1 在 E 盘构建 GuardStudy.Capture.dll。在 PowerShell 中加载 scripts/local.ps1，然后调用已有 Python 的 ctypes 加载该 DLL，使用 OpenVideo、ReadVideo 和 CloseVideo 读取指定时间的客户区格式 RGB32 像素。比较内存缓冲区的 SHA-256 前 16 位。
+
+PASS OpenVideo 480×270，30.5266666 秒，返回 0x00000000。
+PASS 0 ms   45563f4b4d87c656
+PASS 200 ms e4aac0139d41e3e8
+PASS 400 ms 63440de0d41a02d7
+PASS 回跳 200 ms e4aac0139d41e3e8，与前次一致
+PASS 800 ms 5df40a60499a3dc0
+
+本项验证 MP4 打开、逐帧解码、时间定位和回跳。真实卫戍协议识别需独立验收。

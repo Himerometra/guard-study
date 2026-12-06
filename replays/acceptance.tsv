@@ -1,0 +1,15 @@
+# match	round	phase	leaks	foreground	self-trusted	opening	frames	label
+test-a	1	AutoBattle	0	1	1	1	5	作战 · 回合 1 开场，漏怪 0
+test-a	1	AutoBattle	2	1	1	0	5	作战 · 本人漏怪增加到 2
+test-a	1	AutoBattle	5	1	1	0	5	作战 · 本人漏怪增加到 5
+test-a	1	AutoBattle	5	1	1	0	5	作战 · 重复读到 5
+test-a	1	AutoBattle	29	1	1	0	1	作战 · 单帧 OCR 误读 29
+test-a	1	AutoBattle	5	1	1	0	5	作战 · 恢复到 5
+test-a	1	AutoBattle	0	1	1	0	5	作战 · 短暂归零，仍为原回合
+test-a	1	AutoBattle	5	1	1	0	5	作战 · 回到 5
+test-a	1	AutoBattle	5	0	1	0	3	失焦 · 隐藏并保留题目
+test-a	1	AutoBattle	5	1	1	0	5	重新聚焦 · 保持原题与选项
+test-a	1	Rest	-	1	0	0	5	回合 1 休整 · 隐藏词卡
+test-a	2	AutoBattle	0	1	1	1	5	作战 · 回合 2 开场，漏怪 0
+test-a	2	AutoBattle	1	1	1	0	5	作战 · 回合 2 第一次漏怪
+test-a	2	Settlement	-	1	0	0	5	结算 · 立即隐藏词卡

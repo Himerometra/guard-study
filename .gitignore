@@ -1,0 +1,6 @@
+.local/
+dist/
+test-results/*.tmp
+**/data/
+**/obj/
+**/bin/

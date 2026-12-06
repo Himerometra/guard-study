@@ -1,0 +1,33 @@
+id,en,zh,pos,context
+adhesion-bond,adhesion,黏附,n.,涂层与基材在界面处结合的作用
+alloy-metal,alloy,合金,n.,由金属与其他组元组合而成并具有金属性的材料
+annealing-heat,annealing,退火,n.,加热保温后按规定速度冷却以改变组织或消除内应力
+anisotropy-direction,anisotropy,各向异性,n.,沿不同方向测得的材料性能有所差别
+brittleness-fracture,brittleness,脆性,n.,断裂前只发生很小塑性变形的倾向
+bulk-modulus,bulk modulus,体积模量,n.,表征材料抵抗均匀体积压缩能力的弹性常数
+ceramic-inorganic,ceramic,陶瓷材料,n.,通常由无机非金属组元制得的固体材料
+composite-multiphase,composite,复合材料,n.,把基体和增强相等组元组合以获得所需性能
+corrosion-degradation,corrosion,腐蚀,n.,材料因与环境发生化学或电化学作用而劣化
+creep-time,creep,蠕变,n.,持续荷载下随时间增长的变形
+dislocation-defect,dislocation,位错,n.,晶体内沿一条线延伸的晶格缺陷
+ductility-deform,ductility,延性,n.,材料断裂前发生大量塑性变形的能力
+elastic-modulus,elastic modulus,弹性模量,n.,线弹性关系中应力变化与对应应变变化之比
+fatigue-cyclic,fatigue,疲劳,n.,循环应力作用下材料逐步损伤的现象
+fracture-toughness,fracture toughness,断裂韧度,n.,携带初始裂纹的材料抵抗裂纹扩展的能力指标
+grain-boundary,grain boundary,晶界,n.,不同晶体取向的相邻晶粒之间的界面
+hardness-indentation,hardness,硬度,n.,通过压入试验等表征抵抗局部变形的能力
+heat-treatment,heat treatment,热处理,n.,控制加热和冷却以改变材料组织及性能的工艺
+microstructure-organization,microstructure,显微组织,n.,在显微尺度看到的晶粒和各相分布等特征
+oxidation-reaction,oxidation,氧化,n.,铜在空气中参与的失去电子反应
+plasticity-irreversible,plasticity,塑性,n.,卸载后仍保留永久变形的性质
+poisson-ratio,Poisson's ratio,泊松比,n.,单轴加载下横向应变与轴向应变之比的负值
+porosity-void,porosity,孔隙率,n.,孔隙体积占材料总体积的比例
+quenching-cool,quenching,淬火,n.,把加热后的材料快速冷却以获得特定组织
+strain-deformation,strain,应变,n.,用标距伸长量除以原标距长度表示的相对变形
+stress-mechanics,stress,应力,n.,单位面积上表征材料内力强度的量
+tempering-reheat,tempering,回火,n.,钢淬火后再次加热到规定温度并冷却以调整性能
+tensile-strength,tensile strength,抗拉强度,n.,拉伸试验中达到最大拉力时对应的工程应力
+thermal-expansion,thermal expansion,热膨胀,n.,材料升温时尺寸通常随之增大的现象
+viscoelasticity-time,viscoelasticity,黏弹性,n.,材料同时表现出弹性变形和时间依赖的黏性响应
+work-hardening,work hardening,加工硬化,n.,金属塑性变形后继续变形所需应力升高的现象
+yield-strength,yield strength,屈服强度,n.,材料开始明显塑性流动时的应力或规定塑性延伸对应的应力
