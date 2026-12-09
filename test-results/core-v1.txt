@@ -1,0 +1,41 @@
+卫戍补课 v1 — Core acceptance
+UTC: 2026-12-09T18:03:46.329142+00:00
+Host: Linux-6.18.64-x86_64-with-glibc2.41
+Scope: platform-independent Core + data/import/state tests, using .NET 8.
+This is NOT Windows WPF, native OCR/capture, installer UI, or live-game acceptance.
+此结果不代表已完成 Windows 浮窗、OCR、游戏联动或安装器界面实机验收。
+
+Runtime: Microsoft.NETCore.App 8.0.34
+Source SHA256 src/Core/Vocabulary.cs: e20a00acef474384c61a4690edf8cb4893c87a3a5a9e715753c026d7534ca61b
+Source SHA256 src/Core/StudyEngine.cs: 2be72e8bd7689e5f75237cf53ef6b9d8674c508b5abcd50ba57ba25b2ca345c6
+Source SHA256 src/Acceptance/CoreChecks.cs: 2a45b48885f9c2257d9d4173311418791eeddb6bc2d9a92a9d7df608b31bb57a
+Source SHA256 src/Acceptance/VocabularyPackChecks.cs: b9e420b817c63a619f64ff5b7be53d6c44ff6ab3ace717b0b8b6748fd7a64df3
+Source SHA256 tests/CoreRunner.cs: 2a7604e6faac548baafb5dfa5517353f7b1319fd4ecac17a1c4db6f71d2402e4
+
+Compile exit code: 0
+
+PASS 同回合 0→2→5→5 只加 5，首笔确认后派题，后续增量保留原题
+PASS 孤立 OCR 高值不入账，同回合 5→0→5 保留最高读数
+PASS 失焦、休整、编队、结算、不明状态立即隐藏；恢复不换题，收起和恢复有效
+PASS 下一回合 0→1 只加 1，待背数和原题跨回合保留，旧回合帧被忽略
+PASS 本人归属不明、回合不明、首次中途接入、短尾帧、重连缺口均不补账，诊断有原因
+PASS 重启后本回合漏数缺口仍显示待确认，既有读数不重复计账
+PASS 本地写入失败时计账和答题均保持原状态，恢复后单次提交；重启恢复进度与最高读数
+PASS 样例 268 行去重为 257 义项；带引号 CSV 可导入，重复和冲突 ID 均受控
+PASS 英选中、中选英均通过，四选项互异；答错扣 1 并给正确答案，换库后同义项到期优先复习
+PASS cet4：3845 词形 / 5789 义项，24 题双向选项均来自所选库；单次答题及持久化最大 10 ms
+PASS cet6：5400 词形 / 7800 义项，24 题双向选项均来自所选库；单次答题及持久化最大 4 ms
+PASS kaoyan：4795 词形 / 7210 义项，24 题双向选项均来自所选库；单次答题及持久化最大 7 ms
+PASS ielts：5017 词形 / 7304 义项，24 题双向选项均来自所选库；单次答题及持久化最大 5 ms
+PASS 四套正式词包合并加载 11220 个义项，用时 1469 ms（本机观测值）
+PASS 旧版无 schema 记录迁移、未映射历史保留、缺失词库恢复、在途旧题答后归档、跨库共享及重启恢复通过
+PASS 真实 121 条审核别名全部应用；精神压力/承认迁移，应力/应变/循环疲劳/致谢独立保护，旧新记录合并及在途题重启归档通过
+PASS 15,000 条历史进度迁移、追加答题、原子保存及重启通过
+PASS 随机新词顺序跨逐题重启一致；学完且无到期复习时保留题量并显示明确状态
+PASS 完整多义释义/冲突键双向排除，以及单向词条和英文例句答案遮蔽通过
+PASS 小词库不给未选词库出场；反复观测与增选词库均保持题量一致
+PASS 独立 CSV 导入、同名更新、跨库同义项共享、释义更新稳定 ID、无效导入回滚通过
+PASS Core acceptance complete: 21 groups
+
+Run exit code: 0
+RESULT: PASS

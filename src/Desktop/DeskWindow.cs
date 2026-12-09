@@ -35,6 +35,8 @@ namespace GuardStudy.Desktop
         private readonly TextBlock fixtureState = Ui.Text("选择开始或单步。", 20);
         private readonly TextBlock debtLabel = Ui.Text("", 16, Ui.Accent, true);
         private readonly TextBlock packStatus = Ui.Text("", 14, Ui.Muted);
+        private readonly TextBlock packWarnings = Ui.Text("", 13, Ui.Error);
+        private readonly TextBlock lastWordDetails = Ui.Text("答题后，可在这里查看最近一题的完整释义。", 14, Ui.Muted);
         private readonly StackPanel packList = new StackPanel();
         private readonly TextBox journal = new TextBox();
         private readonly Queue<string> recent = new Queue<string>();
@@ -82,7 +84,7 @@ namespace GuardStudy.Desktop
             if (!File.Exists(matchPath)) File.WriteAllText(matchPath, matchId);
             ReloadProfile();
 
-            Title = "卫戍补课";
+            Title = "卫戍补课 · 离线词库版 1.0";
             Width = 1050; Height = 800; MinWidth = 720; MinHeight = 630;
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
             Background = Ui.Background;
@@ -253,10 +255,17 @@ namespace GuardStudy.Desktop
         {
             var container = new StackPanel();
             Ui.Add(container, Ui.Text("选择出题词库", 21, Ui.TextColor, true));
-            Ui.Add(container, Ui.Text("可以多选。待背题量取决于漏怪数。不同词库的同一义项共用进度。", 15, Ui.Muted));
+            Ui.Add(container, Ui.Text("可多选并自动去重。同一义项跨库共用进度；切换后，当前题答完再使用新范围。", 15, Ui.Muted));
+            var actions = new WrapPanel();
+            actions.Children.Add(Ui.Button("导入独立 CSV 词库", ImportVocabulary, true));
+            actions.Children.Add(Ui.Button("刷新词库与进度", () => Safe(ReloadVocabulary)));
+            Ui.Add(container, actions, 8);
+            Ui.Add(container, packStatus, 8);
+            Ui.Add(container, packWarnings, 6);
             Ui.Add(container, Ui.Surface(packList, new Thickness(16)));
-            Ui.Add(container, Ui.Button("导入 CSV", ImportVocabulary));
-            Ui.Add(container, packStatus);
+            Ui.Add(container, Ui.Text("导入格式：id,en,zh,pos,context。文件名就是词库名，同名 CSV 再次导入会更新该库。建议至少包含四个含义明确的词条。", 13, Ui.Muted));
+            Ui.Add(container, Ui.Text("最近一题 · 完整释义", 17, Ui.TextColor, true));
+            Ui.Add(container, new ScrollViewer { Content = lastWordDetails, MaxHeight = 220, VerticalScrollBarVisibility = ScrollBarVisibility.Auto });
             FillPacks();
             return container;
         }
@@ -585,19 +594,37 @@ namespace GuardStudy.Desktop
             try
             {
                 packList.Children.Clear();
+                string category = null;
+                var progress = live.Progress;
+                DateTime now = DateTime.UtcNow;
                 foreach (var pack in vocabulary.Packs)
                 {
+                    if (category != pack.Category)
+                    {
+                        category = pack.Category;
+                        packList.Children.Add(Ui.Text(category == "exam" ? "考试词库" : category == "research" ? "科研英语" : "自定义词库", 17, Ui.Accent, true));
+                    }
+                    var members = vocabulary.Senses.Where(sense => sense.PackIds.Contains(pack.Key)).ToArray();
+                    int learned = members.Count(sense => progress.ContainsKey(sense.Id));
+                    int due = members.Count(sense => progress.TryGetValue(sense.Id, out LearningProgress value) && value.DueUtc <= now);
+                    var content = new StackPanel();
+                    content.Children.Add(Ui.Text(pack.Title + (pack.IsSample ? " · 样例" : "") +
+                        $"   {pack.LemmaCount:N0} 词形 / {pack.Count:N0} 学习条目", 15, Ui.TextColor, true));
+                    content.Children.Add(Ui.Text($"未学 {pack.Count - learned:N0} · 已练习 {learned:N0} · 待复习 {due:N0}", 13, Ui.Muted));
                     var check = new CheckBox
                     {
-                        Content = pack.Title + " · " + pack.Count + " 条" + (pack.IsSample ? "样例" : ""),
-                        Tag = pack.Key, Foreground = Ui.TextColor, FontSize = 15, Padding = new Thickness(6, 3, 5, 3),
-                        IsChecked = live.SelectedPacks.Contains(pack.Key), MinHeight = 30
+                        Content = content,
+                        Tag = pack.Key, Foreground = Ui.TextColor, FontSize = 15, Padding = new Thickness(6, 5, 5, 7),
+                        IsChecked = live.SelectedPacks.Contains(pack.Key), MinHeight = 50,
+                        ToolTip = pack.Description + "\n来源：" + pack.SourceSummary + "\n词库版本：" + pack.Version
                     };
                     check.Checked += (_, __) => ApplyPacks();
                     check.Unchecked += (_, __) => ApplyPacks();
                     packList.Children.Add(check);
                 }
-                packStatus.Text = $"已保存进度的义项 {live.Progress.Count} 个 · CSV 列为 id,en,zh,pos,context";
+                UpdatePackSummary();
+                packWarnings.Text = string.Join("\n", vocabulary.Warnings);
+                packWarnings.Visibility = vocabulary.Warnings.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
             }
             finally { changingPacks = false; }
         }
@@ -616,20 +643,42 @@ namespace GuardStudy.Desktop
             {
                 live.SetPacks(selected);
                 replay?.SetPacks(selected);
-                packStatus.Text = $"已选 {selected.Length} 个词库 · 已保存进度的义项 {live.Progress.Count} 个";
+                UpdatePackSummary();
             });
+        }
+
+        private void UpdatePackSummary()
+        {
+            var selected = new HashSet<string>(live.SelectedPacks, StringComparer.Ordinal);
+            var members = vocabulary.Senses.Where(sense => sense.PackIds.Any(selected.Contains)).ToArray();
+            var progress = live.Progress;
+            int learned = members.Count(sense => progress.ContainsKey(sense.Id));
+            int due = members.Count(sense => progress.TryGetValue(sense.Id, out LearningProgress value) && value.DueUtc <= DateTime.UtcNow);
+            packStatus.Text = $"已选 {selected.Count} 库 · 去重后 {members.Length:N0} 学习条目 / " +
+                $"{members.Select(sense => sense.NormalizedEnglish).Distinct().Count():N0} 词形\n" +
+                $"未学 {members.Length - learned:N0} · 已练习 {learned:N0} · 待复习 {due:N0} · 全部历史记录 {progress.Count:N0}";
+            string available = live.QuestionAvailabilityMessage;
+            if (live.Debt > 0 && live.CurrentQuestion == null && !string.IsNullOrEmpty(available))
+                packStatus.Text += "\n" + available;
+        }
+
+        private void ReloadVocabulary()
+        {
+            Vocabulary replacement = Vocabulary.Load(Path.Combine(root, "wordlists"), imports);
+            live.ReplaceVocabulary(replacement);
+            replay?.ReplaceVocabulary(replacement);
+            vocabulary = replacement;
+            FillPacks();
         }
 
         private void ImportVocabulary() => Safe(() =>
         {
             var picker = new OpenFileDialog { Filter = "词库 CSV (*.csv)|*.csv", InitialDirectory = Path.Combine(root, "wordlists") };
             if (picker.ShowDialog(this) != true) return;
-            int count = Vocabulary.ImportCsv(picker.FileName, imports, Path.Combine(root, "wordlists"));
-            vocabulary = Vocabulary.Load(Path.Combine(root, "wordlists"), imports);
-            live.ReplaceVocabulary(vocabulary);
-            replay?.ReplaceVocabulary(vocabulary);
-            FillPacks();
-            packStatus.Text = $"已读取 {count} 条 CSV 记录。选择「导入词库」即可将它们加入出题范围。";
+            var result = Vocabulary.ImportCsvPack(picker.FileName, imports, Path.Combine(root, "wordlists"));
+            ReloadVocabulary();
+            packStatus.Text = (result.Updated ? "已更新「" : "已安装「") + result.Title + $"」：{result.Count:N0} 条。\n" +
+                "在下方勾选这套词库即可加入学习。";
         });
 
         private StudyEngine Active => tabs.SelectedIndex == 1 ? replay : live;
@@ -645,6 +694,10 @@ namespace GuardStudy.Desktop
             if (result == null) return;
             feedbackQuestion = result.Question;
             feedbackText = result.Correct ? "答对了" : "正确答案：" + result.CorrectAnswer;
+            WordSense answered = vocabulary.Senses.FirstOrDefault(sense => sense.Id == result.Question.SenseId ||
+                (vocabulary.LegacyIdMap.TryGetValue(result.Question.SenseId, out string canonical) && sense.Id == canonical));
+            lastWordDetails.Text = answered == null ? result.Question.Prompt + "\n正确答案：" + result.CorrectAnswer :
+                answered.English + "  [" + answered.PartOfSpeech + "]\n" + answered.FullGloss;
             feedbackUntil = DateTime.UtcNow.AddMilliseconds(result.Correct ? 520 : 1550);
             UpdateHeader();
             UpdateCard();
@@ -657,7 +710,13 @@ namespace GuardStudy.Desktop
         private void UpdateHeader()
         {
             var engine = Active;
-            if (engine != null) debtLabel.Text = (tabs.SelectedIndex == 1 ? "回放待背 " : "待背 ") + engine.Debt;
+            if (engine != null)
+            {
+                debtLabel.Text = (tabs.SelectedIndex == 1 ? "回放待背 " : "待背 ") + engine.Debt;
+                debtLabel.ToolTip = engine.QuestionAvailabilityMessage;
+                if (engine.Debt > 0 && engine.CurrentQuestion == null)
+                    debtLabel.Text += " · 暂无可用题";
+            }
         }
 
         private void FollowSelectedWindow()

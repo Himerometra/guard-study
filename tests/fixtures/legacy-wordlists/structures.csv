@@ -1,0 +1,33 @@
+id,en,zh,pos,context
+axial-force,axial force,轴力,n.,沿杆件纵向轴线作用的截面内力
+beam-member,beam,梁,n.,通常以受横向荷载和弯曲为主的杆件
+bending-moment,bending moment,弯矩,n.,使截面发生弯曲的内力矩
+buckling-instability,buckling,屈曲,n.,受压构件在达到临界力时出现失稳变形
+cantilever-member,cantilever,悬臂构件,n.,一端固定且另一端自由的构件
+column-structural,column,柱,n.,以承受轴向压力为主的竖向构件
+connection-joint,connection,连接节点,n.,将不同结构构件连在一起并传力的部位
+creep-time,creep,蠕变,n.,持续荷载下随时间增长的变形
+dead-load,dead load,恒载,n.,由结构自重和固定构件等产生的长期荷载
+deflection-displacement,deflection,挠度,n.,梁中某点垂直于原轴线方向的位移
+diaphragm-horizontal,diaphragm,水平传力板,n.,将建筑楼层横向荷载传给竖向抗侧力构件的板
+doubly-reinforced,doubly reinforced section,双筋截面,n.,受拉区和受压区均配置纵向钢筋的截面
+effective-length,effective length,计算长度,n.,将实际端部约束换算为等效两端铰接后的屈曲长度
+fatigue-cyclic,fatigue,疲劳,n.,循环应力作用下材料逐步损伤的现象
+flexural-rigidity,flexural rigidity,抗弯刚度,n.,梁的弹性模量与截面惯性矩之积
+foundation-base,foundation,基础,n.,把上部结构作用传至地基的下部结构
+hinge-pin,hinge,铰接节点,n.,允许相连构件相对转动而不传递理想弯矩的节点
+live-load,live load,活载,n.,由使用人员或可移动物品等引起的可变荷载
+load-path,load path,传力路径,n.,荷载由受力位置逐级传至地基的路线
+moment-frame,moment frame,抗弯框架,n.,主要依靠刚接梁柱的弯曲作用抵抗侧力的体系
+neutral-axis,neutral axis,中性轴,n.,梁纯弯曲时截面上纵向正应变为零的线
+prestress-impose,prestress,预应力,n.,使用前主动施加以改善受力性能的应力
+reaction-support,reaction,支座反力,n.,约束阻止结构发生相应位移而提供的力
+redundancy-loadpath,redundancy,结构冗余,n.,局部失效后仍存在其他传力路线的能力
+section-modulus,section modulus,截面模量,n.,截面惯性矩除以最外缘到中性轴的距离
+serviceability-usage,serviceability,正常使用性能,n.,由挠度或振动等使用指标评价的性能
+shear-force,shear force,剪力,n.,平行于截面并使相邻部分趋于错动的内力
+slenderness-ratio,slenderness ratio,长细比,n.,受压杆的计算长度与回转半径之比
+stiffness-resistance,stiffness,刚度,n.,构件抵抗变形的能力
+stress-mechanics,stress,应力,n.,单位面积上表征材料内力强度的量
+torsion-twist,torsion,扭转,n.,构件在力矩作用下绕纵向轴线发生转动变形
+truss-framework,truss,桁架,n.,常按铰接杆单元组合分析的格构式体系

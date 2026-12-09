@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 2,
+  "id": "ielts",
+  "title": "雅思备考",
+  "category": "exam",
+  "description": "雅思备考词汇 · ECDICT 第三方选编，非 IELTS 官方固定词表。",
+  "version": "1.0.0",
+  "isSample": false,
+  "wordsFile": "words.csv",
+  "detailsFile": "details.json",
+  "source": {
+    "name": "ECDICT",
+    "url": "https://github.com/skywind3000/ECDICT",
+    "revision": "39cfb9672c0906b63569e0453c2e6abfb9ab182a",
+    "sha256": "d1ecbdf9ee2b920afb6f430ca6b6bb9f559588cf0dff86e04bd255f9390843cc",
+    "subsetRule": "exact whitespace-delimited tag = ielts",
+    "license": "MIT"
+  },
+  "counts": {
+    "records": 7304,
+    "lemmas": 5017,
+    "senses": 7304,
+    "excluded": 23
+  }
+}

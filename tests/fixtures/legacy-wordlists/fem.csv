@@ -1,0 +1,33 @@
+id,en,zh,pos,context
+adaptivity-mesh,adaptivity,自适应加密,n.,按局部误差估计自动调整网格密度的过程
+assembly-matrix,assembly,组装,n.,将单元级矩阵按自由度映射累加到整体矩阵的过程
+boundary-condition,boundary condition,边界条件,n.,对求解域边界上的位移或力等量施加的条件
+constitutive-law,constitutive law,本构关系,n.,以方程描述应力与应变或相应历史变量的关系
+contact-pair,contact pair,接触对,n.,需要检查相互接触的两组表面
+convergence-solution,convergence,收敛,n.,网格细化或迭代推进时数值结果趋向极限的过程
+degree-of-freedom,degree of freedom,自由度,n.,可独立指定的一个结点位移分量或其他未知量
+dirichlet-condition,Dirichlet condition,狄利克雷条件,n.,直接规定边界上待求场变量值的条件
+discretization-finite,discretization,离散化,n.,将连续场问题改写为有限个未知量的近似问题
+element-matrix,element matrix,单元矩阵,n.,针对一个单元构造且尚未装入全局系统的矩阵
+element-quality,element quality,单元质量,n.,由形状畸变或长宽比等指标衡量的网格几何属性
+error-estimator,error estimator,误差估计量,n.,由计算结果推定离散误差大小的量
+finite-element,finite element,有限元,n.,求解域划分后用于构造局部近似的一个离散单元
+galerkin-method,Galerkin method,伽辽金法,n.,采用同一组函数构造试函数空间和检验函数空间的加权余量法
+gauss-quadrature,Gaussian quadrature,高斯求积,n.,在选定积分点以相应权重近似求积分的方法
+global-stiffness-matrix,global stiffness matrix,整体刚度矩阵,n.,装配各单元对全部结点力和位移关系的贡献得到的矩阵
+hourglass-mode,hourglass mode,沙漏模态,n.,减缩积分单元中可能出现的零能变形模态
+integration-point,integration point,积分点,n.,对单元内积分做数值近似时选取的求值位置
+isoparametric-element,isoparametric element,等参单元,n.,对几何映射和场变量插值采用相同形函数的单元
+jacobian-matrix,Jacobian matrix,雅可比矩阵,n.,由参考坐标到物理坐标映射的一阶偏导组成的矩阵
+mass-matrix,mass matrix,质量矩阵,n.,运动方程中将加速度映射为惯性力的矩阵
+mesh-grid,mesh,网格,n.,覆盖求解域的单元及结点构成的离散划分
+mesh-refinement,mesh refinement,网格加密,n.,减小已有单元尺寸以提高空间分辨率的操作
+neumann-condition,Neumann condition,诺伊曼条件,n.,通常规定边界上待求场的法向导数或相应通量的条件
+node-discrete,node,结点,n.,单元插值与自由度编号所依附的离散位置
+numerical-locking,numerical locking,数值锁定,n.,离散近似对某些变形过度约束导致虚假偏硬的现象
+residual-balance,residual,残差,n.,将当前近似解代入方程后距离满足该方程的差量
+shape-function,shape function,形函数,n.,用单元结点值插值得到单元内部场值的基函数
+strain-deformation,strain,应变,n.,用标距伸长量除以原标距长度表示的相对变形
+stress-mechanics,stress,应力,n.,单位面积上表征材料内力强度的量
+time-step,time step,时间步长,n.,数值积分推进相邻两个时刻之间的时间间隔
+weak-form,weak form,弱形式,n.,引入检验函数并积分后降低导数光滑性要求的方程形式

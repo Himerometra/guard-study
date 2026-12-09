@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 2,
+  "id": "cet6",
+  "title": "大学英语六级",
+  "category": "exam",
+  "description": "六级词汇 · ECDICT 整理版；第三方考试标签整理，非当年官方完整大纲。",
+  "version": "1.0.0",
+  "isSample": false,
+  "wordsFile": "words.csv",
+  "detailsFile": "details.json",
+  "source": {
+    "name": "ECDICT",
+    "url": "https://github.com/skywind3000/ECDICT",
+    "revision": "39cfb9672c0906b63569e0453c2e6abfb9ab182a",
+    "sha256": "d1ecbdf9ee2b920afb6f430ca6b6bb9f559588cf0dff86e04bd255f9390843cc",
+    "subsetRule": "exact whitespace-delimited tag = cet6",
+    "license": "MIT"
+  },
+  "counts": {
+    "records": 7800,
+    "lemmas": 5400,
+    "senses": 7800,
+    "excluded": 7
+  }
+}

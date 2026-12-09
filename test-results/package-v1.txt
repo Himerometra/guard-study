@@ -1,0 +1,17 @@
+卫戍补课 1.0 发行文件校验
+交付日期：2026-12-10（UTC+8）
+
+PASS 当前全部 C# 源码与构建报告 SHA-256 一致。
+PASS 发行程序为 Windows AMD64；安装器为可在 x64 Windows 执行的 NSIS x86 引导程序。
+PASS 编译器与 NSIS 构建成功，最终日志无警告。
+PASS 48 个发行文件的清单与实际文件内容一致。
+PASS Portable ZIP CRC 检查通过；ZIP 内程序与构建报告一致。
+PASS 词库、旧进度迁移表、Windows 自检入口、使用说明与旧数据测试样本齐全。
+PASS 发行负载不含用户 data 或 data-test；卸载清单不递归删除目录。
+PASS 核心验收 21 组，详情见 core-v1.txt。
+
+文件校验：
+e4e524d8fda2f57c5117668a78352348e7f7efd2a1c0aee7c944fdfd7ef9c926  GuardStudy-1.0.0-Portable.zip
+8528a09cc8228e07f8c8683cdaf6546401cc638e15a773f9fb999c5cb5ac532d  GuardStudy-1.0.0-Setup.exe
+
+验证边界：核心测试运行于 Linux/.NET 8。本次未运行实际 Windows 安装界面、WPF 浮窗或实时游戏识别验收；安装器未做数字签名。

@@ -1,0 +1,728 @@
+[
+  {
+    "legacyId": "4977bf9a021cc6e4b1f4ffda288faede3a561baf9d42362ef04502e1c44f0850",
+    "canonicalId": "ecdict-79f9abb9a4754381438fd51f4608d0dec150bcc3",
+    "sourceId": "abstract-summary",
+    "reason": "旧论文“摘要”与新名词主释义“摘要”一致。"
+  },
+  {
+    "legacyId": "52aed1ca104b5736ff985f5f8c61a04dba2eb5d51f650d3fc798a4f8ceaa50d1",
+    "canonicalId": "ecdict-e0b98095a4929a5773fd8be5e98a1ced221f530b",
+    "sourceId": "access-enter",
+    "reason": "旧“进入或使用的机会”与新完整普通名词释义中的“进入、使用权”明确对应。"
+  },
+  {
+    "legacyId": "37a2026c3f2c4b1caa11d78e99a1a92eadc9dac8ce4dac76b5f38b9b430e9410",
+    "canonicalId": "ecdict-9be8947b0d7c58c09a24ba27cb39dbdfc622f25a",
+    "sourceId": "accommodation-lodging",
+    "reason": "旧旅途中“住宿场所”属于新名词“膳宿、预订铺位”的住宿义。"
+  },
+  {
+    "legacyId": "650c106c985f03186a97e68b43209d7ff3aaae2c0b651161060971a9df09955c",
+    "canonicalId": "ecdict-0b4d56705c9da4557a610eb3ce8b471a431b1fc3",
+    "sourceId": "achieve-goal",
+    "reason": "旧完成预设目标的“实现”与新动词“完成、达到”同义。"
+  },
+  {
+    "legacyId": "a60e28ce52afc461617c6da2758b71bf057cc7b31d2d28a6003d0da8d55bde39",
+    "canonicalId": "ecdict-10a2acbdd30a4fccda94367bc3ccfca32db68afc",
+    "sourceId": "acknowledge-admit",
+    "reason": "旧接受错误事实的“承认”与新动词主释义“承认”一致。"
+  },
+  {
+    "legacyId": "ca798f99377d8c7908826f188f5443f7aea1ce303977f6a4d09655a5b7c577f2",
+    "canonicalId": "ecdict-d7e267c1929f42a2d305f92f3e31bbaed9174c17",
+    "sourceId": "adapt-adjust",
+    "reason": "旧到新环境后“适应”与新动词明确列出的“适应”一致。"
+  },
+  {
+    "legacyId": "d3974bbd9a0e887ef765a393c011d21a8e11ac5a7637ad62013457b6aad8521d",
+    "canonicalId": "ecdict-39ad1e7b368af9449095331102764d7aabb31327",
+    "sourceId": "advice-suggestion",
+    "reason": "旧针对做法给出的“建议”与新名词“忠告、劝告、意见”同义。"
+  },
+  {
+    "legacyId": "67aedace6f63bae515fcc924f6eef2239fd453bc1084b6eaa03e7f1322f85908",
+    "canonicalId": "ecdict-cde35fe8aab65d64fd486b975a8988efba60cc41",
+    "sourceId": "afford-pay",
+    "reason": "旧有钱支付费用的“负担得起”与新动词“买得起”一致。"
+  },
+  {
+    "legacyId": "40e941024fa09802d6c0a496eedfdeeb3eecf971bef63c222a8a5121e8fd9335",
+    "canonicalId": "ecdict-ae002f0d43bd844b3057c32da24ab73ceac1f5b8",
+    "sourceId": "allocate-apportion",
+    "reason": "旧划分经费份额的“分配”与新动词“分派、分配”一致。"
+  },
+  {
+    "legacyId": "8dff2736b9babd5046e8b8ef8a192352b8ca90c78164ac51c5abbee7a32dfc46",
+    "canonicalId": "ecdict-39f6e02662ef7fb1534f3f827874f3c8094f9b6c",
+    "sourceId": "alloy-metal",
+    "reason": "旧材料“合金”与新名词“合金”明确一致。"
+  },
+  {
+    "legacyId": "c8138a2ba483e4958a588e840ceed4fa3d1672f52b62e1bb16edae65e6553ed9",
+    "canonicalId": "ecdict-4383c39c799b9384d0b1bbee59f53b37a9d9bca6",
+    "sourceId": "ambiguous-unclear",
+    "reason": "旧可作两种理解的“有歧义的”与新形容词“模棱两可的、不明确的”同义。"
+  },
+  {
+    "legacyId": "eb2a3b94eb77be382a8b19661d2294541933fd176d8cd05784533ba7ae2bcd33",
+    "canonicalId": "ecdict-09dc64093d81efee1b6229ee63d4c32e56ae44d0",
+    "sourceId": "announce-public",
+    "reason": "旧公开日期的“宣布”与新动词主释义“宣布”一致。"
+  },
+  {
+    "legacyId": "4c1aa9aa3ee49259761082184022680d94cdfe51e68e052f518f8168fc1a003a",
+    "canonicalId": "ecdict-1c215c4a27bf6e3ca2889a0bc6c1e52d1210efbf",
+    "sourceId": "anticipate-expect",
+    "reason": "旧事前“预料”与新动词“预期”同义。"
+  },
+  {
+    "legacyId": "9deaecc6b8efff122c4ebf019d759816584529364a6ef0f22c666fb052970ab8",
+    "canonicalId": "ecdict-9f0f626870e7a87610b5d9e9c5fbfb76d399664a",
+    "sourceId": "appendix-supplement",
+    "reason": "新名词主释义明确含“附录”，与旧正文后补充材料一致。"
+  },
+  {
+    "legacyId": "dac3186993549b0c25ded67a78f8d41a0ccb20103070d1fd8ccba8b7f1eb51bd",
+    "canonicalId": "ecdict-fee40935d1a7f297ff45cdd0722d9b17a1f46a77",
+    "sourceId": "approach-come-near",
+    "reason": "旧走近车站的“靠近”与新动词“接近”同义，完整动词释义也明确列出“靠近”。"
+  },
+  {
+    "legacyId": "a2146131663222910683897038d010cfd043bc9c6e4a507bec5d5b48f6cd8681",
+    "canonicalId": "ecdict-44ec4064171b600113c46227901b226017cd615c",
+    "sourceId": "arrange-plan",
+    "reason": "旧事先定好会面的“安排”与新动词主释义“安排”一致。"
+  },
+  {
+    "legacyId": "a3d852af750c2444aeb717ba1ab9410b6ad466dcf5014b54a6ce0e1aa8d86978",
+    "canonicalId": "ecdict-12067899426d733e1be3327f6ad3ce29388ac008",
+    "sourceId": "assess-evaluate",
+    "reason": "旧按标准“评估”与新动词“估定、评定”同义。"
+  },
+  {
+    "legacyId": "3f9b377127af98e719ff13199c48a37fbddf5f2266afd2e78ce4e1217099ea23",
+    "canonicalId": "ecdict-aaaf3938775e4bd7a5b0b7fba681e0b72ccee978",
+    "sourceId": "assumption-premise",
+    "reason": "旧推导开始前取作成立的“假设前提”即新名词“假定”。"
+  },
+  {
+    "legacyId": "3faee7e52c7a92a1f7b40ae961b067d4395a58eb07d1ebf33d1333a7644b0afa",
+    "canonicalId": "ecdict-371125ed4010201591fd95229666af2387fbf75f",
+    "sourceId": "attend-presence",
+    "reason": "旧本人到场的“出席”与新动词“参加”对应。"
+  },
+  {
+    "legacyId": "60fe6006d9a55bd6a0094a40979254adcfe53362f103da3e2a2311d88db1f701",
+    "canonicalId": "ecdict-c40bc39ba06de02323a437fc89d21164ee13f42d",
+    "sourceId": "attribute-ascribe",
+    "reason": "旧把结果“归因于”原因与新动词“把…归于”一致。"
+  },
+  {
+    "legacyId": "07ea4eed3efdb1aeea00e23ff39a0465d87b66ecfcb02b839a2a7b7e09e0a020",
+    "canonicalId": "ecdict-11e57524a4bfd262185ab69fbbd0e052e21018ff",
+    "sourceId": "beam-member",
+    "reason": "旧“梁”与新名词释义“横梁”同指承受横向荷载的结构杆件。"
+  },
+  {
+    "legacyId": "0f6fb7c5bd7a6d3e9529084b5ac8861cba807faea68fbb8463f0e4f24a28daf5",
+    "canonicalId": "ecdict-86524930e49f409fb1207c831622f1f6cd946b29",
+    "sourceId": "budget-plan",
+    "reason": "旧开支上限“预算”与新名词“预算”一致。"
+  },
+  {
+    "legacyId": "92a129f562bcdae6b87e87ebd0cc02d0cd758ed8028f4025099942daa2779993",
+    "canonicalId": "ecdict-fbd4f1463ca1229571df50f72f85b272ae5f78d1",
+    "sourceId": "calculate-math",
+    "reason": "旧求出总价的“计算”与新动词主释义“计算”一致。"
+  },
+  {
+    "legacyId": "6cff6b58af72fba8e03399d82c34c8d6dff35b7baaa8a718e0bf567003d0b9ac",
+    "canonicalId": "ecdict-981d4f6e619378f48b5df419715446522460b055",
+    "sourceId": "celebrate-mark",
+    "reason": "旧纪念成绩的“庆祝”与新动词主释义“庆祝”一致。"
+  },
+  {
+    "legacyId": "ac3da4b9f3b2f8bcae952331b2578bff5c3a42ba13c1c0b235ecdcb122d5d1b3",
+    "canonicalId": "ecdict-0be013e8a1a18d1c916c759b9f52b2c0ee655c2d",
+    "sourceId": "cite-source",
+    "reason": "旧标明文献来源的“引用”与新动词“引用、引证”一致。"
+  },
+  {
+    "legacyId": "1e33c7569e93cbe3fd16ae5b6357c143698a1d5e911aa36fdd245bf22eb3b69f",
+    "canonicalId": "ecdict-c9d04f6670fbc135d96bdda1cf447492ea025538",
+    "sourceId": "coastal-shore",
+    "reason": "旧“沿海的”与新形容词明确列出的“沿海的”一致。"
+  },
+  {
+    "legacyId": "631f5f00a2f3fab4f6ac386138afca86ea3ed5aa15112451ed6f7edaed25f11b",
+    "canonicalId": "ecdict-c7e1c4a32c48fc250fdcb1f5e84644fd5b1a123d",
+    "sourceId": "compare-similar",
+    "reason": "旧考察异同的“比较”与新动词“比较、对照”一致。"
+  },
+  {
+    "legacyId": "9421e9fd18cfcb78223ae5aa3b84dba7df073dbbeb5e011cca98ad77e63166c2",
+    "canonicalId": "ecdict-cb5da057de56078cf4cf7602f3a8add543422dde",
+    "sourceId": "complain-dissatisfied",
+    "reason": "旧表达不满的“抱怨”与新动词主释义“抱怨”一致。"
+  },
+  {
+    "legacyId": "2ff1e6a366a85a02c98e301770477208b4b81b5cd071be956110f0d5b57d0abb",
+    "canonicalId": "ecdict-88e1abc01ab2edde408c866aca3d40acfbf84036",
+    "sourceId": "composite-multiphase",
+    "reason": "旧基体和增强相组合成的“复合材料”与新名词明确列出的“复合材料”一致。"
+  },
+  {
+    "legacyId": "a52f63f4af4139d3eece66a508b682c7b5cf5dc98028826e4c0dfc23da75fb8f",
+    "canonicalId": "ecdict-64c19d34abcf559bb52fa2a107f313ed10325764",
+    "sourceId": "comprehensive-broad",
+    "reason": "旧覆盖各相关方面的“全面的”与新形容词“广泛的、综合的”同义。"
+  },
+  {
+    "legacyId": "f383fa39fa1ef887fad842664cd69171f783343392703157171d46e92b9c7671",
+    "canonicalId": "ecdict-cd959da82fdd64017352bf3ef0244e402531d507",
+    "sourceId": "concentrate-focus",
+    "reason": "旧“集中注意力”与新动词“集中、专心”同义。"
+  },
+  {
+    "legacyId": "7d7fc4d694db3f73e9c7c3f4f4094c673e66af6cb230c47d80cc8ef4057004ba",
+    "canonicalId": "ecdict-706a02513e26bb1f2cd9e459224d3a56555a49df",
+    "sourceId": "confirm-verify",
+    "reason": "旧确定预约生效的“确认”与新动词“证实、确定”同义。"
+  },
+  {
+    "legacyId": "a683d83de8d431d2f3219b48aceca5af8b624cdda4b1c19e69efbe2b3ddb2ae9",
+    "canonicalId": "ecdict-261bcb79ea023fb98f37a0c5ff745bec9638e834",
+    "sourceId": "congestion-crowd",
+    "reason": "旧车流“拥堵”属于新名词“拥挤”的交通使用义，不对应其充血义。"
+  },
+  {
+    "legacyId": "0eaf3cfe658b564d0716238c924fac7d93b059b2be56d03d328154f4c5b9c21f",
+    "canonicalId": "ecdict-1842ffaf201d5ef5f986b6d3c19860e1c58491bc",
+    "sourceId": "conservation-protect",
+    "reason": "旧保护栖息地的“保护性管理”与新名词“保护、保存”一致。"
+  },
+  {
+    "legacyId": "819e98c0753216ade3c97bc131c178cbe0cdf4c6f0dfaf4a95e536f54ba301a1",
+    "canonicalId": "ecdict-957d4c5ad873e90eda940f350f7c32f3f049c26d",
+    "sourceId": "constraint-limit",
+    "reason": "旧设计必须满足的“约束条件”与新名词“约束”一致。"
+  },
+  {
+    "legacyId": "2b0c8ff95250855447c9a72eaaa81233ed8b678b3a1b0e91bd36e24946af8fa9",
+    "canonicalId": "ecdict-d493475359152ef61cb49aa4f607d5ab1bafc511",
+    "sourceId": "contaminate-pollute",
+    "reason": "旧有害物质进入水体的“污染”与新动词“弄污、污染”一致。"
+  },
+  {
+    "legacyId": "b93ff8d6358f00acf5f747776b7884260f3a2dfd42fcccf65c827003750aa3cb",
+    "canonicalId": "ecdict-3c90a131080502f9dfc92b631d7c7672bf25727c",
+    "sourceId": "contradict-conflict",
+    "reason": "旧观测与结论“矛盾”与新动词明确列出的“与…矛盾”一致。"
+  },
+  {
+    "legacyId": "92c956fa8ed188d17a32a486dfca082a02a07e747e599fc81eb6c1961a646c5f",
+    "canonicalId": "ecdict-33cded402ef4acc5650fa3a48a60c77560688205",
+    "sourceId": "contribute-donate",
+    "reason": "旧提供钱物的“捐助”与新动词明确列出的“捐助”一致。"
+  },
+  {
+    "legacyId": "a90c4c94388e40b901d911187f5659f3c8c1ef0f8ef48cf571c6f36a48551cc1",
+    "canonicalId": "ecdict-b7bb373ea39698d36975c9806f311fac7d17dba6",
+    "sourceId": "convenient-easy",
+    "reason": "旧便于出行的“方便的”与新形容词主释义“方便的”一致。"
+  },
+  {
+    "legacyId": "131acae6d5efe120aa6ced56ecad5c00d2c54d697373a4c69d7c304ac123721f",
+    "canonicalId": "ecdict-b60df5d52df37adfab872a2727b56c18e0f7f689",
+    "sourceId": "convention-custom",
+    "reason": "旧默认遵循的“惯例”与新名词明确列出的“惯例”一致。"
+  },
+  {
+    "legacyId": "5093a13f32475c0997bb7abcfc94c9245269d095d7fab4bc0f2ac5f53c942b3b",
+    "canonicalId": "ecdict-08da1864bafa2f102c8e10d328f91b02374fd7a8",
+    "sourceId": "convey-communicate",
+    "reason": "旧通过话语“传达”态度与新动词主释义“传达”一致。"
+  },
+  {
+    "legacyId": "b489a79431152d13e7e4d79bd6e11aad3a9e614914144b77b0e4c49cfc5f436b",
+    "canonicalId": "ecdict-73f7289fb6fd8bc74acde1b6323157bf979ae251",
+    "sourceId": "correlation-association",
+    "reason": "旧两个量共同变化的“相关性”被新名词“相互关系、相关、关联”明确覆盖。"
+  },
+  {
+    "legacyId": "bdc9287543a567a18c8c3fb2f5cf22eca856a1bbc7be9c50ec37775d55890d23",
+    "canonicalId": "ecdict-88e6b21b3e2d1e1488b07a8713e403c92259c766",
+    "sourceId": "corrosion-degradation",
+    "reason": "旧环境化学作用导致的“腐蚀”与新名词主释义“腐蚀”一致。"
+  },
+  {
+    "legacyId": "e1331c2b8505233b0d40bac3272b98b595f3f488ce3836ca174287f0dcd7a0d0",
+    "canonicalId": "ecdict-70ff4fe7d76ef13c97e60573e8e13593134f6bad",
+    "sourceId": "criterion-standard",
+    "reason": "旧“判定准则”与新名词“标准、准则、规范”同义。"
+  },
+  {
+    "legacyId": "022aa44b39d4e3845e9ffe715875abf6f398d2093e84d3a76bab136053d12d0d",
+    "canonicalId": "ecdict-4205e3bf1d2e294a5f1599f9522e80067fd4dc96",
+    "sourceId": "curb-restrain",
+    "reason": "旧控制损失增长的“遏制”与新动词“抑制”同义。"
+  },
+  {
+    "legacyId": "d262dfdc677f633499d5c9d52a52721a96459abc90f63612ccd458384d106982",
+    "canonicalId": "ecdict-d60856634f658d546877015a71afac88cd2b9f70",
+    "sourceId": "curriculum-program",
+    "reason": "旧学校“课程体系”属于新名词“课程”的整体教学安排义。"
+  },
+  {
+    "legacyId": "88302cef6f8ffee3903645ee83c9a201607db7f9fa374a3334d06e13eb1ee38f",
+    "canonicalId": "ecdict-e3ad3a60ce6e837afb6eab82d33653a49e823bc3",
+    "sourceId": "deliver-transport",
+    "reason": "旧把货物送到地址的“投递”与新动词“递送”同义。"
+  },
+  {
+    "legacyId": "cc9df34eef3da065377244745d252567988621fb56554215e75a17460935969b",
+    "canonicalId": "ecdict-93fc36800709e8e168d71098b9feb433178029b2",
+    "sourceId": "derive-from",
+    "reason": "旧称呼“源于”俗语与新动词“得自、起源”一致。"
+  },
+  {
+    "legacyId": "1b4a712203500e885c0f7fec4958c894f36c871d00e8da1366af9f40c0f8944d",
+    "canonicalId": "ecdict-854cdf0c792bcee5faa014933c854a8f2710ea7e",
+    "sourceId": "deserve-merit",
+    "reason": "旧按付出理应得到的“应得”与新动词“该得到、应得报答”同义。"
+  },
+  {
+    "legacyId": "54f54699c77f4d2dcc677b8f2ee1e71f1151cff551e36b1032f81645aa9e71c8",
+    "canonicalId": "ecdict-907fbfdc84b666a6d569ed952505b56692f6d023",
+    "sourceId": "distort-deform",
+    "reason": "旧改变原话含义的“使失真”与新动词“歪曲”同义。"
+  },
+  {
+    "legacyId": "0fc5e34bf71fec831a16017a257d915ef3eb5ba6339670ce8fc8cf714e0f5517",
+    "canonicalId": "ecdict-affe696d6ce8e7a6d4bf930db3ccb928fdc4bc56",
+    "sourceId": "drought-dry",
+    "reason": "旧长期少雨的“干旱”与新名词主释义“干旱”一致。"
+  },
+  {
+    "legacyId": "a538062b11218c30ca76ab150bdc7cf6d512cd1938dfd6d49799f459e7693b02",
+    "canonicalId": "ecdict-3408fd1f2126d09ef6887c9a47acda10f5fbbf14",
+    "sourceId": "eager-keen",
+    "reason": "旧迫切想知道的“渴望的”与新形容词“渴望的、热望的”一致。"
+  },
+  {
+    "legacyId": "38d9014e3ca6d8f23453b5dead6afaadf129f439b419ba0a26d44776df23be31",
+    "canonicalId": "ecdict-d4a2a7c9a2fa4a5cfb15f77a9699383266007051",
+    "sourceId": "eliminate-remove",
+    "reason": "旧彻底去掉不利因素的“消除”与新动词“除去、排除、剔除”一致。"
+  },
+  {
+    "legacyId": "ca66d0ac13836f2d58a7fab52c9c8d7e8e976cd85509c925cf146623146174c3",
+    "canonicalId": "ecdict-6629f15f2974e388998bfc1f4d135f79ef7c8a8f",
+    "sourceId": "encourage-support",
+    "reason": "旧给予信心的“鼓励”与新动词“鼓励、激励”一致。"
+  },
+  {
+    "legacyId": "71f94b34bf9aa7b9713525b51f6a416a4f8ac4670c61627df1816bddd0e892fa",
+    "canonicalId": "ecdict-400eb60c0758d2a59a7adaf971276e2a9af04ea0",
+    "sourceId": "enhance-strengthen",
+    "reason": "旧进一步“增强”能力与新动词“提高、加强、增加”一致。"
+  },
+  {
+    "legacyId": "227cf3fc74f055525138853222e7fd9f556f9ae8274b318c06ed392d614ca3a7",
+    "canonicalId": "ecdict-3995ff2228918197d11d2e42b27505cb34ab12fc",
+    "sourceId": "erosion-surface",
+    "reason": "旧水风移走土层的“侵蚀”与新名词“冲蚀、侵蚀”明确一致。"
+  },
+  {
+    "legacyId": "a4bd38ecc25b3bd8d34ce293ccf7b57f05535d891da834ac54ed984b6b82c286",
+    "canonicalId": "ecdict-6c0801ec67a34e2a4d4e1e5add24e0dd485df775",
+    "sourceId": "estimate-quantity",
+    "reason": "旧求未知量近似值的“估计”与新动词“估计”一致。"
+  },
+  {
+    "legacyId": "e599c84dcb885dd1ce91bed584ed0c88f26f1ee3f17b1c15c01e44a7ddbc5add",
+    "canonicalId": "ecdict-b01e166b6ceeb0e366ef3c94616d9d3fe45f1037",
+    "sourceId": "exchange-swap",
+    "reason": "旧双方互换物品的“交换”与新动词主释义“交换”一致。"
+  },
+  {
+    "legacyId": "0f5264ac3e4d1c2b84d852f6d3d176a5daca297ab33d0a73792e7e87b9038d8f",
+    "canonicalId": "ecdict-e9e0d1cb3bb89604c2f5fb2a58fd70e9524aed09",
+    "sourceId": "exclude-omit",
+    "reason": "旧让不合条件观测不进入分析的“排除”与新动词“排除、除外”一致。"
+  },
+  {
+    "legacyId": "bdf188cc3e186f361077cb079854aea88ea8abce1ebbb23d22c27c08f61bd5f2",
+    "canonicalId": "ecdict-d976ab4efd57ec80e9d55a30beeb3867e7bfac87",
+    "sourceId": "expenditure-spending",
+    "reason": "旧一定时期花掉的钱“支出”与新名词“开支、费用”同义。"
+  },
+  {
+    "legacyId": "0ddbf0c3cb6455ce6db80764b3d79882e96a29ec497199dcdd8d2c6aea24bcef",
+    "canonicalId": "ecdict-e05a865bb4f7e3462fe84a29c0c50fc00435cb61",
+    "sourceId": "explicit-clear",
+    "reason": "旧条款“明确写明的”与新形容词“详述的、清楚的”同义。"
+  },
+  {
+    "legacyId": "e09bf97424227b6f2eed73de87f5d387202fa3d4c2b579f39a113d6fc5017cec",
+    "canonicalId": "ecdict-20db375dc77977daad8d493fb963bf7023aef2c6",
+    "sourceId": "familiar-recognize",
+    "reason": "旧经常见到而“熟悉的”与新形容词主释义“熟悉的”一致。"
+  },
+  {
+    "legacyId": "8248728f1bb1883ffdbdf3df59923e6ec1dc600110ed020006ccc1e3d445757b",
+    "canonicalId": "ecdict-1c34857479116dd4da229ab7c7eec271ca4fb3cf",
+    "sourceId": "feasible-practicable",
+    "reason": "旧现有条件足以实施的“可行的”与新形容词“能实行的、可行的”一致。"
+  },
+  {
+    "legacyId": "57a0744ece52204a0679fc9e84142dcde15ff985aaf5ddd5b5d7d377e43b189c",
+    "canonicalId": "ecdict-c2ce267abd7dc1bd1b489c3ae6906f713197b6e1",
+    "sourceId": "fluctuate-vary",
+    "reason": "旧数值上下“波动”与新动词“变动、起伏”同义。"
+  },
+  {
+    "legacyId": "5f68e20e92c6923b534a30c8ea72f184afc19459e45bf925a5ec08b7434fa414",
+    "canonicalId": "ecdict-9b3cb5c6128d63a21e91072598b298e3a2b34a65",
+    "sourceId": "forecast-weather",
+    "reason": "旧提前给出的天气“预报”与新名词明确列出的“预报”一致。"
+  },
+  {
+    "legacyId": "9bde3f6e37b60c3f32f79d99eceb1ad1d322cefb65f052df05dc498a4c8a3639",
+    "canonicalId": "ecdict-cc039186399eb204e43dfef0ba33e8c4cf62133d",
+    "sourceId": "foundation-base",
+    "reason": "新主释义明确含“基础”，完整释义另有“地基”；旧语境为建筑物下部基础，词义范围得到明确支持。"
+  },
+  {
+    "legacyId": "b26b97d577d3e7c44353cb38c48f8f10bf7398f290f41283e3ce39cfe330f34f",
+    "canonicalId": "ecdict-43e189c58f04e1f0a92e86c5146259097ab630a7",
+    "sourceId": "fundamental-basic",
+    "reason": "旧决定其余原则的“根本的”与新形容词“基本的”同义。"
+  },
+  {
+    "legacyId": "597f596c71c0837c123b9797d1763bdb27962e790edf9e42155552e5b3f8abf2",
+    "canonicalId": "ecdict-bc352b1dc547d7a775beac7f419701983e4eee69",
+    "sourceId": "generous-giving",
+    "reason": "旧愿意捐出积蓄的“慷慨的”与新形容词主释义“慷慨的”一致。"
+  },
+  {
+    "legacyId": "b614d9b1079c6e2725f497d52708c05870227b5d3387e004ccfd06c0f055d1f8",
+    "canonicalId": "ecdict-e53de7a239c765ba82b80dde66c3d1cd9617dc96",
+    "sourceId": "habitat-home",
+    "reason": "旧物种自然生活的“栖息地”与新名词主释义“栖息地”一致。"
+  },
+  {
+    "legacyId": "325f947460f2a5a2dcf00d14d441f209dce665c82000f47dc0fc31fac91c8272",
+    "canonicalId": "ecdict-8b1b07fde9dd28528553373401cc36ae63fde486",
+    "sourceId": "hesitate-pause",
+    "reason": "旧拿不定主意的“犹豫”与新动词“犹豫、迟疑、踌躇”一致。"
+  },
+  {
+    "legacyId": "0ca230405e518174957939e247a92e0fd605adc606adb6dd888aea9a67947d5a",
+    "canonicalId": "ecdict-9963f7eda5b434a3a806bc88e19ea1c04f04049d",
+    "sourceId": "hygiene-clean",
+    "reason": "旧防病的“卫生保健习惯”与新名词“卫生保健、保健法”明确对应。"
+  },
+  {
+    "legacyId": "a48fc58db34e4df739d6d2f86834094b3b71cef9f4d4ce129b81bdbd2eecea67",
+    "canonicalId": "ecdict-ea4879a8c11ce60478203167462c8d06dfc1f472",
+    "sourceId": "hypothesis-testable",
+    "reason": "旧可检验的“研究假说”属于新名词“假设”的研究使用义。"
+  },
+  {
+    "legacyId": "72def0a15c8064be0da6d08aa003705395be74e30a294eb2fc45844f847dbb1f",
+    "canonicalId": "ecdict-6cbadbfd34dc7649409faf1ca014bcaad2c783a8",
+    "sourceId": "implement-execute",
+    "reason": "旧把方案付诸“实施”与新动词“实现、使生效、执行”同义。"
+  },
+  {
+    "legacyId": "9bc4ca34cbebbafb823ff1146e998b76f26012a94cc6600e5a35f3772a04d403",
+    "canonicalId": "ecdict-0bb3cf52a66a4afb0203c8973ea43f9ce1389be6",
+    "sourceId": "improve-better",
+    "reason": "旧使服务变好的“改善”与新动词明确列出的“改善”一致。"
+  },
+  {
+    "legacyId": "41172d384fa16789558b48f384d86de93a5d2b6360b90be6320e15d09c956ff9",
+    "canonicalId": "ecdict-9466a18c98a21fd624c9143a57fa6b22307380e3",
+    "sourceId": "include-contain",
+    "reason": "旧费用中含材料费的“包括”与新动词“包括、把…算入”一致。"
+  },
+  {
+    "legacyId": "7740472388ad066a25c9a8f83a6b0c7141567fb6c93c88a88e4132c25279aa5e",
+    "canonicalId": "ecdict-36f490d99afad27aa42e648cbbacc3b165b5966b",
+    "sourceId": "indicator-measure",
+    "reason": "旧“指标”在新普通名词释义“指示器、指示剂、指标”中明确列出。"
+  },
+  {
+    "legacyId": "a0db0675d8997015e20821ca9c806da1a800d53228aa1c3ec0d0f0e529b03b05",
+    "canonicalId": "ecdict-8f69d588763013f423f1d88191cfc1794b935dbe",
+    "sourceId": "inevitable-unavoidable",
+    "reason": "旧“不可避免的”与新形容词“不可避免的、必然的”一致。"
+  },
+  {
+    "legacyId": "f70acadbe6c33635695dcd17f64b9555bb8cc175afb030c352dc388c5a2bc082",
+    "canonicalId": "ecdict-e8fd8b3649020e5214a5f0d6854a8ea427f19976",
+    "sourceId": "infer-deduce",
+    "reason": "旧根据证据作“推断”与新动词“推论出、推断”一致。"
+  },
+  {
+    "legacyId": "89adb6dd6c9050f9cd83a2298334dd7b6024821565c41cbe996fb12473bfb5b6",
+    "canonicalId": "ecdict-004a7fc282b2a843156f6557fee5c562137f1f0a",
+    "sourceId": "infrastructure-systems",
+    "reason": "旧城市道路供水“基础设施”与新名词“基础设施”一致。"
+  },
+  {
+    "legacyId": "eb20622e1f7f9000897907a7d9338cd8d456cde632fb5d4e82c6f86f4856269c",
+    "canonicalId": "ecdict-70c9d9444204096b7c587841920627bbc990f5ee",
+    "sourceId": "journey-travel",
+    "reason": "旧出发到目的地的“旅程”与新名词“旅程、行程”一致。"
+  },
+  {
+    "legacyId": "320acac646eb5ca3931b8cdb3b9aafddd8c4de58481e358298ada688c7e60297",
+    "canonicalId": "ecdict-d3253f7c75a05a73f1b4b6f95d6528ff96e2bafc",
+    "sourceId": "justify-reason",
+    "reason": "旧给证据“说明理由”与新动词“替…辩护、证明”同指提供正当根据。"
+  },
+  {
+    "legacyId": "13abcc3265777b4edcabb74ca248cfb5e4622672207d35f7541486129aa42299",
+    "canonicalId": "ecdict-f8175d91eabc94caa08353c7eead834f27515c05",
+    "sourceId": "legitimate-lawful",
+    "reason": "旧依规定授权的“合法的”与新形容词主释义“合法的”一致。"
+  },
+  {
+    "legacyId": "6c36135ecac6081741f6a2084c313e43eb4458c978833228e0d60c01c355c4eb",
+    "canonicalId": "ecdict-47031fe740f6fb948c0a43e13282977ba698abad",
+    "sourceId": "limitation-bound",
+    "reason": "旧研究“局限性”指限制适用范围的缺陷，新名词明确包括“限制、缺陷”。"
+  },
+  {
+    "legacyId": "85df700b05e5c172052765263be996bde9565a9493a111770047d2e12b7a35e6",
+    "canonicalId": "ecdict-8f93cdc27c75c1d0ecfa9d2fe71db9cf2ae06054",
+    "sourceId": "literacy-readwrite",
+    "reason": "旧“读写能力”与新名词主释义“读写能力”一致。"
+  },
+  {
+    "legacyId": "fe1a5005c55d9332178b34830a88621839cbe59895f73764b90dd9eed25360a3",
+    "canonicalId": "ecdict-4fc438c9c82af670212fc70700161e04656debbd",
+    "sourceId": "maintain-keep",
+    "reason": "旧使设备保持状态的“维持”与新动词“维持、保持”一致。"
+  },
+  {
+    "legacyId": "e9c6c301ccd9687a2a86d7df9e5cf5ebb94f69b45edac362ed74f252ba2b7401",
+    "canonicalId": "ecdict-ba2174bd283866c072173b750337fa2de06edd30",
+    "sourceId": "migration-move",
+    "reason": "旧人群长期地区转移的“迁移”与新名词“移民、移往、移动”明确对应。"
+  },
+  {
+    "legacyId": "93fb2fb2ff4825b5e0296b524406b9a50c062555809c2a647852f72e6d2b12f0",
+    "canonicalId": "ecdict-a25d300d8f5883ee23fb8e806a034e9d9e36e89c",
+    "sourceId": "mitigate-lessen",
+    "reason": "旧减轻不利影响的“缓解”与新动词“缓和、减轻”同义。"
+  },
+  {
+    "legacyId": "938b2ca7956c708f830228016d96292fe02d7db0dd0f0882297f93072fc42404",
+    "canonicalId": "ecdict-94041976fc991c824f8ed77cb6c31043d6c58471",
+    "sourceId": "neglect-ignore",
+    "reason": "旧“疏于照料”与新动词“疏忽、忽视、不顾”同指未给予应有注意。"
+  },
+  {
+    "legacyId": "8fcf9b4f5330b3d144c86cd5700cf07c0ca82721cf0ecdc7a7ce4f44b2b4c562",
+    "canonicalId": "ecdict-b2a852fee48de973865decafd7495333bb897f6d",
+    "sourceId": "notice-observe",
+    "reason": "旧看到变化的“注意到”与新动词主释义“注意”一致。"
+  },
+  {
+    "legacyId": "0b6d49915fcc86f9f39e36b0af3365e30a035db6a50e3e3d0fd3d86ab203e907",
+    "canonicalId": "ecdict-119127a9da89f0715047d509957f0c5963db1c9e",
+    "sourceId": "novelty-originality",
+    "reason": "旧“新颖性”与新名词“新奇、新鲜”同指相较已有事物的新颖程度。"
+  },
+  {
+    "legacyId": "a6284c647eeb9b4a6d0d9ba2d63cd6b36bf2d40146eb6bba209ad51612acd35a",
+    "canonicalId": "ecdict-54796f6bfe71cdc84dedd2c87fce655190e7f561",
+    "sourceId": "nutrient-feed",
+    "reason": "旧“营养物质”与新名词“营养物、滋养物”同义。"
+  },
+  {
+    "legacyId": "f029eef1acaf09aa6530d658bce7441ed7951ebec9eaa77874e46fc9eeea5a80",
+    "canonicalId": "ecdict-25a09c92d281dfb4a890c61bf2e3e1d2345a5244",
+    "sourceId": "opportunity-chance",
+    "reason": "旧可参与项目的“机会”与新名词“机会、时机”一致。"
+  },
+  {
+    "legacyId": "f501e487186173d25f088d2587138be58c3dcc2e0474096421cdb9aee7a0c8c4",
+    "canonicalId": "ecdict-1df2b82f8ce936a767c44cc482caa8f7258d9249",
+    "sourceId": "parameter-model",
+    "reason": "旧模型“参数”与新名词“参变数、参变量、参数”明确一致。"
+  },
+  {
+    "legacyId": "805448613d93d11cd7957bb0e21e9be68bffcbbf057bd7e910a875b1d9efc765",
+    "canonicalId": "ecdict-73685121564fb5d3881be672180b03e163d08b51",
+    "sourceId": "patient-tolerant",
+    "reason": "旧等待仍平静的“有耐心的”与新形容词“忍耐的、有耐性的”同义。"
+  },
+  {
+    "legacyId": "78bbc90804b8baa9735aa4c106ffd84aa33aa293bee38082a9dfb515858e6fc1",
+    "canonicalId": "ecdict-bceedb93e827794add98c7ea1242d748b3eb32a9",
+    "sourceId": "pedestrian-person",
+    "reason": "旧道路上步行的“行人”与新名词“行人、步行者”一致。"
+  },
+  {
+    "legacyId": "603cf30d372a3ede2e482f6ee8cb81057ae7cbdc09ef75c67e7f7981eb5ddaf1",
+    "canonicalId": "ecdict-3a38994bc4ad5c237d10ee9eafa9fada6a215b19",
+    "sourceId": "preliminary-initial",
+    "reason": "旧“初步的”与新形容词主释义“初步的”一致。"
+  },
+  {
+    "legacyId": "def0ad372d562a1a561704207bb30e98f4ff0d889d1506b1703719f5c9206da1",
+    "canonicalId": "ecdict-fb43e052fe74f336bf85f89f3ca7670457d6a68d",
+    "sourceId": "prevalent-common",
+    "reason": "旧“普遍存在的”与新形容词“普遍的、流行的”一致。"
+  },
+  {
+    "legacyId": "93ea4cc4677139788695fc7951e031bb21c0acb73db7bb33258ecfcb0200ffb0",
+    "canonicalId": "ecdict-f59cbef4c8de0389e60a72c710668b1fcbf9244b",
+    "sourceId": "prevent-stop",
+    "reason": "旧事先避免事故的“防止”与新动词“预防、防止、阻止”一致。"
+  },
+  {
+    "legacyId": "21df81cb0fb5337e2fdae7c1d3413e65d62e9642b326b4dd2664f22ed22a4c8a",
+    "canonicalId": "ecdict-40bbf8f7d54f66e90ca141e2dfd467a85c29dbcf",
+    "sourceId": "qualitative-attribute",
+    "reason": "旧“定性的”与新形容词明确列出的“定性的”一致。"
+  },
+  {
+    "legacyId": "277ff920767a6dc12992b3e8bcc652f6be8d69ca6c0b114537860ac01bf36a69",
+    "canonicalId": "ecdict-9cd5764636700ba84e35e00d773e4c076fda9bd9",
+    "sourceId": "quantitative-numeric",
+    "reason": "旧“定量的”与新形容词“数量的、定量的”一致。"
+  },
+  {
+    "legacyId": "6b7bb2c352ef6287a307effa533d958b46fb9dc619d0f06373eb84be45377dff",
+    "canonicalId": "ecdict-0e3633d6f1edbd79dc278af753c215d05ec62a45",
+    "sourceId": "recommend-suggest",
+    "reason": "旧指出值得阅读书目的“推荐”与新动词主释义“推荐”一致。"
+  },
+  {
+    "legacyId": "df252f8fdbbfe243ca9d0dbc8cb706ac980ace08892b36bfe30ce7e997383de2",
+    "canonicalId": "ecdict-59a0a87db3a60c7cbeb059c58fe9c69a1395fb71",
+    "sourceId": "recycle-reprocess",
+    "reason": "旧废料“回收再利用”与新动词“重新利用、再制”对应。"
+  },
+  {
+    "legacyId": "d4eeeed5186db9e5b3dbbaf7e86dbfddb42f61c3b31b8ec7e46ed5413e8400e4",
+    "canonicalId": "ecdict-f09c71d17377232ba407f14b4cce6cacea18df67",
+    "sourceId": "reduce-less",
+    "reason": "旧让用电量下降的“减少”与新动词“减少、降低”一致。"
+  },
+  {
+    "legacyId": "4388214563c98248485ea59c270a1b957fa50dcab555e64d076374c153259fe0",
+    "canonicalId": "ecdict-630135d2e57d91b4d502d90261ab85b7336c0b0b",
+    "sourceId": "reinforce-strengthen",
+    "reason": "旧给墙体增加支撑的“加固”属于新动词“加强”的物理增强义。"
+  },
+  {
+    "legacyId": "0394de33486a39d9f6f5beb59c554f53c6b848d057ae941db6e66c95077f57ad",
+    "canonicalId": "ecdict-5f639b9641cbe9bc64be3d252c9155e1b404bb65",
+    "sourceId": "remind-prompt",
+    "reason": "旧让人别忘记的“提醒”与新动词主释义“提醒”一致。"
+  },
+  {
+    "legacyId": "1ae43c863be66dc749b4eb8449d224fca445ecc85f5c6faea9adf728689a6cc7",
+    "canonicalId": "ecdict-776a7196be8a84f08e5f49f09ac152f1e0728d77",
+    "sourceId": "require-need",
+    "reason": "旧课程规定的“要求”与新动词明确列出的“要求”一致。"
+  },
+  {
+    "legacyId": "5353840eb175787b5e42c8afb22fce4c4956ae670d9eacba473e266c47c11dc2",
+    "canonicalId": "ecdict-f40e84a3ca46a4db4e8aafeb3991d058d831ce13",
+    "sourceId": "restrict-limit",
+    "reason": "旧限制允许人数的“限制”与新动词“限制、限定、约束”一致。"
+  },
+  {
+    "legacyId": "d22a4cf43f7111e578557a0b98e2132905d042c91f465ae3993d91da073a46ce",
+    "canonicalId": "ecdict-aa9a5ace76d0db6c6e6ac713e8c7de71293dd6bb",
+    "sourceId": "reward-prize",
+    "reason": "旧达到目标后得到的“奖励”与新名词“报酬、酬谢、赏金”同指作为表现回报给予的奖赏。"
+  },
+  {
+    "legacyId": "a70e64228be06aec68efc535b6407d410f2c34cf5f14016dd7dacceabb32e201",
+    "canonicalId": "ecdict-e68c29fda1a1dc95e15afc4d8aff0a849eae731b",
+    "sourceId": "schedule-plan",
+    "reason": "旧列出活动起止的“时间安排”与新名词“时间表、计划表”同义。"
+  },
+  {
+    "legacyId": "aa547eb4f899bea07ca8dc97d0b9da8250e21f519822f122a663c0f32b755a8d",
+    "canonicalId": "ecdict-e5dd856aaf954556d5d94c5ce0573299530c7e7f",
+    "sourceId": "scope-coverage",
+    "reason": "旧研究覆盖“范围”与新名词主释义“范围”一致。"
+  },
+  {
+    "legacyId": "8c8585ceda9e1eebc461df3a93f97cf615268057e731c1192a4700e4a45c3cbf",
+    "canonicalId": "ecdict-d45b011135eb6b7ddc8548f2760ca51c3002ae46",
+    "sourceId": "stress-mental",
+    "reason": "旧考试紧张负担“精神压力”与新名词主释义“压力、紧迫”对应；此别名不覆盖专业“应力”义项。"
+  },
+  {
+    "legacyId": "d5e2fd823f8344f160d7a86f0c96d260745d0309721e186290365c49b003d2ed",
+    "canonicalId": "ecdict-c43c4b579c86765f127722a9e03cf95c70b6d6c6",
+    "sourceId": "subsidy-payment",
+    "reason": "旧公共机构提供的“补贴”与新名词“补助金、津贴”同义。"
+  },
+  {
+    "legacyId": "8e46a6cccb780c764e5bc2cabc46cb4bdeb718fbd6e406aed692a66bfc7987fe",
+    "canonicalId": "ecdict-55bf9ee6c7011ea05a38f810debb163bdf225ab2",
+    "sourceId": "support-help",
+    "reason": "旧给困难者实际帮助的“支持”与新动词“支援、帮助”同义，完整动词释义亦明确含“支持”。"
+  },
+  {
+    "legacyId": "a33929ce9182099dc9a77e1ce2aa420ed5202850d01c45ffcddbfdea147d83ef",
+    "canonicalId": "ecdict-33209daab63024dbbc26b230da028c4848de4675",
+    "sourceId": "synthesis-integration",
+    "reason": "旧整合多项证据的“综合归纳”与新名词主释义“综合”一致。"
+  },
+  {
+    "legacyId": "9e5f6eda8cdf019b7623da2797016849feab864260f191f2a2215b91ea2c22da",
+    "canonicalId": "ecdict-a68d89242dda19486c06f43c9d17594a460481a6",
+    "sourceId": "transient-temporary",
+    "reason": "旧很快衰减的“短暂的”与新形容词主释义“短暂的”一致。"
+  },
+  {
+    "legacyId": "1633df7d6da74721b66d2b6d5c47e0861e4219012bd7c1a1b224e95b7abbe403",
+    "canonicalId": "ecdict-824e095bb67e7254206e6f1b861bba5ab27ae81d",
+    "sourceId": "tuition-fee",
+    "reason": "旧教学费用“学费”与新名词主释义“学费”一致。"
+  },
+  {
+    "legacyId": "f47df4ab2b002567c7f0328cb8c3d657a7ce47603f6b48a606aff1c508f7a8b9",
+    "canonicalId": "ecdict-0b74155eac717c34b67b8bb787c3a4b5d5343d46",
+    "sourceId": "undermine-weaken",
+    "reason": "旧失约“逐步削弱”信任与新动词“渐渐破坏”对应，均指渐进损害。"
+  },
+  {
+    "legacyId": "c23a55e631f3ae0c365b0e6d0ff51d53ae266bf459849f92ba6f8b6d9f5fb882",
+    "canonicalId": "ecdict-06bf02c579521239db7c6421143e7f9bafb68cc5",
+    "sourceId": "valid-sound",
+    "reason": "旧可靠前提和推理支持的“站得住脚的”与新形容词“有确实根据的”同义。"
+  },
+  {
+    "legacyId": "f0ebdfcfa3fef686fb449ed329c914e947b20d359874f4511bdb26525bcdd87d",
+    "canonicalId": "ecdict-d00f13e3df17fbf97e353f222c6f864f53a2c9b1",
+    "sourceId": "variable-observation",
+    "reason": "旧可取不同数值的“变量”与新名词“变数”同义，完整普通名词释义也明确列出“变量”。"
+  },
+  {
+    "legacyId": "dab631643a44bf492c4deaf3eb8c66db997ec6520c0fefe8bcb3804a784175dd",
+    "canonicalId": "ecdict-591e492012c020580d6ec26dd56a40bd2612ad49",
+    "sourceId": "volunteer-help",
+    "reason": "旧自愿参加活动的“志愿者”与新名词“志愿者”一致。"
+  },
+  {
+    "legacyId": "47be7f7c19c6dcf37213f8b5cc7dbf073ad4563ab9eb1b2edd9c8b04183a13f1",
+    "canonicalId": "ecdict-6f090e66c5afcc21f8128917d7549a069f203671",
+    "sourceId": "vulnerable-exposed",
+    "reason": "旧“易受伤害的”与新形容词主释义“易受伤害的”一致。"
+  }
+]

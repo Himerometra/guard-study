@@ -13,13 +13,17 @@ namespace GuardStudy.Desktop
         {
             string packs = Path.Combine(root, "wordlists");
             string run = Directory.CreateDirectory(Path.Combine(data, "core", Guid.NewGuid().ToString("N"))).FullName;
-            Vocabulary vocabulary = Vocabulary.Load(packs);
+            string samplePacks = Path.Combine(root, "tests", "fixtures", "legacy-wordlists");
+            if (!Directory.Exists(samplePacks))
+                throw new DirectoryNotFoundException("缺少固定样例验收夹具：" + samplePacks);
+            Vocabulary vocabulary = Vocabulary.Load(samplePacks);
             CheckLeakReplay(vocabulary, Path.Combine(run, "replay"), pass);
             string continuity = Path.Combine(run, "continuity");
             CheckContinuity(vocabulary, continuity, pass);
             CheckGapAfterRestart(vocabulary, continuity, pass);
             CheckDurableState(vocabulary, Path.Combine(run, "durable"), pass);
-            CheckVocabulary(packs, run, pass);
+            CheckVocabulary(samplePacks, run, pass);
+            VocabularyPackChecks.Run(root, Path.Combine(run, "packs"), pass);
         }
 
         private static void CheckLeakReplay(Vocabulary vocabulary, string data, Action<string> pass)
@@ -160,14 +164,16 @@ namespace GuardStudy.Desktop
             string csv = "id,en,zh,pos,context\r\n" +
                 "import-approach-method,APPROACH,处理问题的方法,n.,处理问题时的一种路子\r\n" +
                 "test-memoir,memoir,回忆录,n.,\"记录作者个人经历,可含\"\"引语\"\"\r\n第二行\"\r\n" +
-                "test-lens,lens,透镜,n.,通过折射汇聚或发散光线的光学元件\r\n";
+                "test-lens,lens,透镜,n.,通过折射汇聚或发散光线的光学元件\r\n" +
+                "test-volcano,volcano,火山,n.,喷发岩浆的地质构造\r\n" +
+                "test-copper,copper,铜,n.,一种红色金属\r\n";
             File.WriteAllText(source, csv, new UTF8Encoding(true));
-            Require(Vocabulary.ImportCsv(source, imports, packs) == 3 && Vocabulary.ImportCsv(source, imports, packs) == 0,
+            Require(Vocabulary.ImportCsv(source, imports, packs) == 5 && Vocabulary.ImportCsv(source, imports, packs) == 0,
                 "导入带 BOM、引号和换行的 CSV 应成功，重复导入须去重");
             Vocabulary vocabulary = Vocabulary.Load(packs, imports);
             int[] counts = { 44, 44, 44, 40, 32, 32, 32 };
             Require(vocabulary.Packs.Where(pack => pack.IsSample).Select(pack => pack.Count).SequenceEqual(counts) &&
-                vocabulary.Senses.Count == 259, "七套样例与导入合并后的去重计数不符");
+                vocabulary.Senses.Count == 261, "七套样例与导入合并后的去重计数不符");
             Require(vocabulary.Senses.Single(sense => sense.English == "memoir").Context.Contains("经历,可含\"引语\" 第二行"),
                 "CSV 引号、逗号、跨行语境应保留有效内容");
             WordSense approach = vocabulary.Senses.Single(sense => sense.Chinese == "处理问题的方法");
@@ -180,7 +186,7 @@ namespace GuardStudy.Desktop
             bool conflictRejected = false;
             try { Vocabulary.ImportCsv(source, imports, packs); }
             catch (InvalidDataException) { conflictRejected = true; }
-            Require(conflictRejected && Vocabulary.Load(packs, imports).Senses.Count == 259,
+            Require(conflictRejected && Vocabulary.Load(packs, imports).Senses.Count == 261,
                 "冲突义项 ID 必须拒绝且保留旧导入库");
             pass("样例 268 行去重为 257 义项；带引号 CSV 可导入，重复和冲突 ID 均受控");
 
@@ -188,9 +194,9 @@ namespace GuardStudy.Desktop
             using var engine = new StudyEngine(Path.Combine(run, "learning"), vocabulary, () => now);
             engine.SetPacks(new[] { "imported" });
             Feed(engine, Frame(1, 0, opening: true));
-            Require(Feed(engine, Frame(1, 3)) == 3, "导入词库的三道练习需由三个漏怪派发");
+            Require(Feed(engine, Frame(1, 5)) == 5, "导入词库的五道练习需由五个漏怪派发");
             var directions = new HashSet<QuestionDirection>();
-            for (int remaining = 3; remaining > 0; remaining--)
+            for (int remaining = 5; remaining > 0; remaining--)
             {
                 Question question = engine.CurrentQuestion;
                 Require(question != null && question.Options.Length == 4 && question.Options.Distinct().Count() == 4,
@@ -214,7 +220,7 @@ namespace GuardStudy.Desktop
             engine.SetPacks(new[] { "cet6", "academic" });
             Require(engine.Progress[approach.Id].Attempts == 1 && engine.Debt == 0, "换库不能丢进度或凭空产生题债");
             now = now.AddMinutes(11);
-            Require(Feed(engine, Frame(1, 4)) == 1 && engine.CurrentQuestion?.SenseId == approach.Id,
+            Require(Feed(engine, Frame(1, 6)) == 1 && engine.CurrentQuestion?.SenseId == approach.Id,
                 "同义项换库后仍应优先复习到期词，其余名额由新词补齐");
             pass("英选中、中选英均通过，四选项互异；答错扣 1 并给正确答案，换库后同义项到期优先复习");
         }

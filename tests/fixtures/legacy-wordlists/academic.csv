@@ -1,0 +1,41 @@
+id,en,zh,pos,context
+abstract-summary,abstract,摘要,n.,位于论文正文之前的独立简要概述
+acknowledge-credit,acknowledge,致谢,v.,在论文末尾感谢资助或技术帮助
+appendix-supplement,appendix,附录,n.,置于正文之后收录长表或详细证明的部分
+approach-method,approach,处理问题的方法,n.,为解决问题而选用的做法
+artifact-measurement,artifact,测量伪影,n.,由仪器或处理过程引入的非真实观测特征
+assumption-premise,assumption,假设前提,n.,推导开始前取作成立的条件
+baseline-reference,baseline,干预前基线,n.,治疗开始前测得并用来比较后续变化的水平
+bias-systematic,bias,系统性偏差,n.,测量值长期朝同一方向偏离真值
+benchmark-reference,benchmark,标准对照指标,n.,用来在同一测试条件下比较算法性能的既定指标
+calibrate-instrument,calibrate,校准,v.,用已知标准核对仪器读数并建立对应关系
+cite-source,cite,引用,v.,在正文标明一项论述的文献来源
+confidence-interval,confidence interval,置信区间,n.,由样本构造且在重复抽样下有规定覆盖率的区间
+confounder-factor,confounder,混杂因素,n.,同时关联暴露和结局而干扰因果估计的变量
+correlation-association,correlation,相关性,n.,两个量在观测中共同变化的关系
+criterion-standard,criterion,判定准则,n.,用来决定样本是否纳入的条件
+dataset-collection,dataset,数据集,n.,整理后供同一项分析使用的一组数据
+empirical-observed,empirical,基于实证的,adj.,以观测或实验结果作为依据
+estimate-quantity,estimate,估计,v.,借助样本数据求出未知参数的近似值
+exclude-omit,exclude,排除,v.,使不满足条件的观测不进入分析
+extrapolate-beyond,extrapolate,外推,v.,利用已有趋势推算观测范围之外的量
+hypothesis-testable,hypothesis,研究假说,n.,可以被观测或实验数据检验的初步解释
+indicator-measure,indicator,指标,n.,用可量化数值反映某一现象的程度
+infer-deduce,infer,推断,v.,从已有证据得出未被直接观测的结论
+limitation-bound,limitation,局限性,n.,样本过窄导致研究结论适用范围受限
+methodology-framework,methodology,研究方法体系,n.,说明研究设计的整体方法与选择理由
+novelty-originality,novelty,新颖性,n.,相较已有研究体现出的原创成分
+outlier-extreme,outlier,离群值,n.,与数据主体相比异常偏远的一项观测
+parameter-model,parameter,参数,n.,决定模型形式且通常需由数据确定的量
+peer-review,peer review,同行评审,n.,由同领域专家审阅拟发表的研究成果
+preliminary-initial,preliminary,初步的,adj.,还需经正式研究核实的发现
+qualitative-attribute,qualitative,定性的,adj.,侧重描述属性或类别而非数值大小
+quantitative-numeric,quantitative,定量的,adj.,用数值度量并进行比较
+replication-independent,replication,独立重复研究,n.,另行收集数据检验原有研究结论是否再现
+robustness-stability,robustness,稳健性,n.,改变合理的模型假设后结论仍较稳定的性质
+scope-coverage,scope,范围,n.,本文研究明确覆盖的对象和问题边界
+statistical-significance,statistical significance,统计显著性,n.,按预定显著性水平判断观测结果与零假设是否相容
+synthesis-integration,synthesis,综合归纳,n.,整合多项研究证据得出总体结论
+uncertainty-doubt,uncertainty,不确定性,n.,测量或估计结果可能有多大变动的程度
+validate-test,validate,验证有效性,v.,用独立样本检验模型是否适合预定用途
+variable-observation,variable,变量,n.,在不同观测对象之间可取不同值的属性

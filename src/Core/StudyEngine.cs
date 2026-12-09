@@ -7,6 +7,7 @@ using System.Linq;
 using System.Runtime.Serialization;
 using System.Runtime.Serialization.Json;
 using System.Text;
+using System.Text.RegularExpressions;
 
 namespace GuardStudy.Core;
 
@@ -115,6 +116,9 @@ public sealed class StudyEngine : IDisposable
 {
     private const int BattleConfirmationFrames = 2;
     private const int ReadingConfirmationFrames = 3;
+    private const int CurrentStateSchema = 2;
+    private const int MaximumTargetsPerSearch = 48;
+    private const int MaximumCandidatesPerPool = 256;
     private static readonly int[] ReviewDays = { 1, 3, 7, 14, 30 };
     private static readonly string[][] RelatedSampleIds =
     {
@@ -138,11 +142,21 @@ public sealed class StudyEngine : IDisposable
     private readonly string _statePath;
     private readonly string _logPath;
     private readonly FileStream _lease;
-    private readonly DataContractJsonSerializer _serializer = new DataContractJsonSerializer(typeof(StudyState));
+    private readonly DataContractJsonSerializer _serializer = new DataContractJsonSerializer(typeof(StudyState),
+        new DataContractJsonSerializerSettings { MaxItemsInObjectGraph = 2000000 });
     private readonly Func<DateTime> _utcNow;
     private readonly Random _random = new Random();
     private StudyState _state;
     private Vocabulary _vocabulary;
+    private readonly Dictionary<string, SenseInfo> _senseInfo = new Dictionary<string, SenseInfo>(StringComparer.Ordinal);
+    private readonly Dictionary<string, int> _homographCounts = new Dictionary<string, int>(StringComparer.Ordinal);
+    private readonly Dictionary<string, WordSense[]> _candidatesByPartOfSpeech = new Dictionary<string, WordSense[]>(StringComparer.Ordinal);
+    private readonly HashSet<string> _unusableTargets = new HashSet<string>(StringComparer.Ordinal);
+    private WordSense[] _eligible = Array.Empty<WordSense>();
+    private string? _cachedSelectionKey;
+    private DateTime _retryQuestionAtUtc = DateTime.MinValue;
+    private bool _retryUnusableTargets;
+    private string _questionAvailabilityMessage = "等待自动作战中的出题机会。";
     private string? _activeRound;
     private string? _lastConfirmedRound;
     private int _battleFrames;
@@ -164,6 +178,10 @@ public sealed class StudyEngine : IDisposable
         try
         {
             _state = LoadState();
+            RebuildVocabularyIndexes();
+            StudyState repaired = _state.Copy();
+            if (RepairState(repaired))
+                CommitState(repaired);
         }
         catch
         {
@@ -183,6 +201,8 @@ public sealed class StudyEngine : IDisposable
     public FrameResult LastFrame { get; private set; } = new FrameResult(
         new FrameObservation(null, null, FramePhase.Unknown, null, false, false), 0, null, "等待输入", true);
     public string? DiagnosticWriteError { get; private set; }
+    public string QuestionAvailabilityMessage => CurrentQuestion != null ? ""
+        : Debt == 0 ? "当前没有待背题，自动作战中确认新增漏怪后出题。" : _questionAvailabilityMessage;
 
     public FrameResult Observe(FrameObservation frame)
     {
@@ -346,6 +366,7 @@ public sealed class StudyEngine : IDisposable
             throw new ArgumentException("请选择至少一个已安装的词库。", nameof(packs));
         if (_state.Packs.SequenceEqual(chosen))
             return;
+        ResetQuestionSearch();
         Mutate(next =>
         {
             next.Packs = chosen;
@@ -356,7 +377,22 @@ public sealed class StudyEngine : IDisposable
 
     public void ReplaceVocabulary(Vocabulary vocabulary)
     {
-        _vocabulary = vocabulary;
+        if (vocabulary == null) throw new ArgumentNullException(nameof(vocabulary));
+        Vocabulary previous = _vocabulary;
+        try
+        {
+            _vocabulary = vocabulary;
+            RebuildVocabularyIndexes();
+            StudyState repaired = _state.Copy();
+            if (RepairState(repaired))
+                CommitState(repaired);
+        }
+        catch
+        {
+            _vocabulary = previous;
+            RebuildVocabularyIndexes();
+            throw;
+        }
         if (IsConfirmedBattle)
             EnsureQuestion();
     }
@@ -369,14 +405,18 @@ public sealed class StudyEngine : IDisposable
         bool correct = optionIndex == question.CorrectIndex;
         Mutate(next =>
         {
-            next.Progress.TryGetValue(question.SenseId, out LearningProgress old);
+            // A pending question is a durable snapshot. Its legacy ID is resolved only
+            // when the answer is recorded, so an upgrade never changes an issued card.
+            string senseId = ResolveSenseId(question.SenseId);
+            next.Progress.TryGetValue(senseId, out LearningProgress old);
             int streak = correct ? (old?.ConsecutiveCorrect ?? 0) + 1 : 0;
             DateTime now = _utcNow();
             DateTime due = correct ? now.AddDays(ReviewDays[Math.Min(streak, ReviewDays.Length) - 1]) : now.AddMinutes(10);
-            next.Progress[question.SenseId] = new LearningProgress((old?.Attempts ?? 0) + 1,
+            next.Progress[senseId] = new LearningProgress((old?.Attempts ?? 0) + 1,
                 (old?.Errors ?? 0) + (correct ? 0 : 1), streak, due);
             next.Debt--;
             next.Question = null;
+            _retryQuestionAtUtc = DateTime.MinValue;
             FillQuestion(next);
         });
         return new AnswerResult(question, correct);
@@ -437,58 +477,280 @@ public sealed class StudyEngine : IDisposable
 
     private Question? BuildQuestion(StudyState state)
     {
-        var selected = new HashSet<string>(state.Packs, StringComparer.Ordinal);
-        WordSense[] eligible = _vocabulary.Senses.Where(sense => sense.PackIds.Any(selected.Contains)).ToArray();
+        EnsureSelectionCache(state);
         DateTime now = _utcNow();
-        var due = eligible.Where(sense => state.Progress.TryGetValue(sense.Id, out LearningProgress value) && value.DueUtc <= now)
-            .OrderBy(sense => state.Progress[sense.Id].DueUtc);
-        var unseen = eligible.Where(sense => !state.Progress.ContainsKey(sense.Id));
+        if (now < _retryQuestionAtUtc)
+            return null;
+        if (_retryUnusableTargets)
+        {
+            // Bounded sampling may miss a rare valid combination in a large pool.
+            // Retry those targets later rather than excluding them for the session.
+            _unusableTargets.Clear();
+            _retryUnusableTargets = false;
+        }
+        if (_eligible.Length < 4)
+        {
+            _questionAvailabilityMessage = "所选词库不足四个可区分义项，请再选择一个词库。待背题量已保留。";
+            _retryQuestionAtUtc = now.AddMinutes(5);
+            return null;
+        }
+
+        // Keep only the earliest bounded set of due targets. No full vocabulary sort
+        // or shuffle is performed on the UI/recognition path.
+        var due = new List<WordSense>(MaximumTargetsPerSearch);
+        var unseen = new List<WordSense>(MaximumTargetsPerSearch);
+        int scheduled = 0, untried = 0;
+        DateTime? nextDue = null;
+        foreach (WordSense sense in _eligible)
+        {
+            bool learned = state.Progress.TryGetValue(sense.Id, out LearningProgress progress);
+            if (learned && progress.DueUtc > now)
+            {
+                if (!nextDue.HasValue || progress.DueUtc < nextDue.Value) nextDue = progress.DueUtc;
+                continue;
+            }
+            scheduled++;
+            if (_unusableTargets.Contains(sense.Id)) continue;
+            untried++;
+            if (!learned)
+            {
+                if (unseen.Count < MaximumTargetsPerSearch) unseen.Add(sense);
+                continue;
+            }
+            int insert = due.Count;
+            while (insert > 0 && state.Progress[due[insert - 1].Id].DueUtc > progress.DueUtc) insert--;
+            if (insert < MaximumTargetsPerSearch)
+            {
+                due.Insert(insert, sense);
+                if (due.Count > MaximumTargetsPerSearch) due.RemoveAt(due.Count - 1);
+            }
+        }
+
+        int attempted = 0;
         foreach (WordSense target in due.Concat(unseen))
         {
-            var distractors = new List<WordSense>();
-            var alternatives = _vocabulary.Senses.OrderBy(_ => _random.Next());
-            foreach (WordSense candidate in alternatives)
+            if (attempted++ >= MaximumTargetsPerSearch) break;
+            Question? question = TryBuildQuestion(target, state.ChineseNext);
+            if (question != null)
             {
-                if (Related(target, candidate) || distractors.Any(other => Related(other, candidate)))
-                    continue;
-                distractors.Add(candidate);
-                if (distractors.Count == 3)
-                    break;
+                _questionAvailabilityMessage = "";
+                _retryQuestionAtUtc = DateTime.MinValue;
+                return question;
             }
-            if (distractors.Count != 3)
-                continue;
-
-            string[] options = distractors.Select(sense => state.ChineseNext ? sense.English : sense.Chinese).ToArray();
-            var choices = options.Concat(new[] { state.ChineseNext ? target.English : target.Chinese }).OrderBy(_ => _random.Next()).ToArray();
-            int correct = Array.IndexOf(choices, state.ChineseNext ? target.English : target.Chinese);
-            bool ambiguousEnglish = _vocabulary.Senses.Any(sense => sense.Id != target.Id &&
-                Vocabulary.Normalize(sense.English) == Vocabulary.Normalize(target.English));
-            string prompt = (state.ChineseNext ? target.Chinese : target.English) + "  [" + target.PartOfSpeech + "]";
-            if ((state.ChineseNext || ambiguousEnglish) && target.Context.Length != 0)
-                prompt += "\n" + target.Context;
-            return new Question(target.Id, prompt, choices, correct,
-                state.ChineseNext ? QuestionDirection.ChineseToEnglish : QuestionDirection.EnglishToChinese);
+            _unusableTargets.Add(target.Id);
+        }
+        if (untried > MaximumTargetsPerSearch)
+        {
+            _questionAvailabilityMessage = "正在筛选能组成唯一答案的题目，待背题量已保留。";
+            _retryQuestionAtUtc = now.AddMilliseconds(250);
+        }
+        else if (scheduled != 0)
+        {
+            _questionAvailabilityMessage = "所选词库暂时无法组成四个互不冲突的选项，请增加或更换词库。待背题量已保留。";
+            _retryQuestionAtUtc = now.AddMinutes(5);
+            _retryUnusableTargets = true;
+        }
+        else
+        {
+            _questionAvailabilityMessage = "所选词库暂无新词或到期复习。" +
+                (nextDue.HasValue ? "下次复习：" + nextDue.Value.ToLocalTime().ToString("M月d日 HH:mm", CultureInfo.InvariantCulture) + "。" : "") +
+                "可以选择其他词库，待背题量已保留。";
+            _retryQuestionAtUtc = nextDue.HasValue && nextDue.Value < now.AddMinutes(5) ? nextDue.Value : now.AddMinutes(5);
         }
         return null;
     }
 
-    private static bool Related(WordSense left, WordSense right)
+    private Question? TryBuildQuestion(WordSense target, bool chineseNext)
     {
-        string leftEnglish = " " + Vocabulary.Normalize(left.English) + " ";
-        string rightEnglish = " " + Vocabulary.Normalize(right.English) + " ";
-        if (left.Id == right.Id || leftEnglish.Contains(rightEnglish) || rightEnglish.Contains(leftEnglish))
-            return true;
-        if (RelatedSampleIds.Any(group => group.Intersect(left.SourceIds, StringComparer.Ordinal).Any() &&
-            group.Intersect(right.SourceIds, StringComparer.Ordinal).Any()))
-            return true;
-        string a = Vocabulary.Normalize(left.Chinese);
-        string b = Vocabulary.Normalize(right.Chinese);
-        if (a.Contains(b) || b.Contains(a))
-            return true;
-        char[] separators = { '、', '，', '；', ',', ';', '/', '／', '（', '）', '(', ')' };
-        return a.Split(separators, StringSplitOptions.RemoveEmptyEntries).Select(term => term.Trim())
-            .Intersect(b.Split(separators, StringSplitOptions.RemoveEmptyEntries).Select(term => term.Trim()), StringComparer.Ordinal).Any();
+        bool chineseToEnglish = chineseNext;
+        if (chineseToEnglish && !target.AllowsChineseToEnglish) chineseToEnglish = false;
+        else if (!chineseToEnglish && !target.AllowsEnglishToChinese) chineseToEnglish = true;
+        if (chineseToEnglish ? !target.AllowsChineseToEnglish : !target.AllowsEnglishToChinese)
+            return null;
+
+        var distractors = new List<WordSense>(3);
+        var examined = new HashSet<string>(StringComparer.Ordinal);
+        string partOfSpeech = _senseInfo[target.Id].PartOfSpeech;
+        if (_candidatesByPartOfSpeech.TryGetValue(partOfSpeech, out WordSense[] samePartOfSpeech))
+            TakeDistractors(target, samePartOfSpeech, distractors, examined);
+        if (distractors.Count < 3)
+            TakeDistractors(target, _eligible, distractors, examined);
+        if (distractors.Count != 3)
+            return null;
+
+        string answer = chineseToEnglish ? target.English : target.Chinese;
+        string[] choices = distractors.Select(sense => chineseToEnglish ? sense.English : sense.Chinese).Concat(new[] { answer }).ToArray();
+        Shuffle(choices, _random);
+        string prompt = (chineseToEnglish ? MaskAnswer(target.Chinese, target.English) : target.English) + "  [" + target.PartOfSpeech + "]";
+        bool ambiguousEnglish = _homographCounts[_senseInfo[target.Id].English] > 1;
+        if ((chineseToEnglish || ambiguousEnglish) && target.Context.Length != 0)
+        {
+            string context = target.Context;
+            if (chineseToEnglish)
+                context = MaskAnswer(context, target.English);
+            prompt += "\n" + context;
+        }
+        return new Question(target.Id, prompt, choices, Array.IndexOf(choices, answer),
+            chineseToEnglish ? QuestionDirection.ChineseToEnglish : QuestionDirection.EnglishToChinese);
     }
+
+    private static string MaskAnswer(string text, string answer) => Regex.Replace(text,
+        @"(?<![A-Za-z])" + Regex.Escape(answer) + @"(?![A-Za-z])", "____", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+    private void TakeDistractors(WordSense target, WordSense[] pool, List<WordSense> distractors, HashSet<string> examined)
+    {
+        if (pool.Length == 0) return;
+        int start = _random.Next(pool.Length);
+        int limit = Math.Min(pool.Length, MaximumCandidatesPerPool);
+        for (int offset = 0; offset < limit && distractors.Count < 3; offset++)
+        {
+            WordSense candidate = pool[(start + offset) % pool.Length];
+            if (!examined.Add(candidate.Id) || Related(target, candidate) || distractors.Any(other => Related(other, candidate)))
+                continue;
+            distractors.Add(candidate);
+        }
+    }
+
+    private void RebuildVocabularyIndexes()
+    {
+        _senseInfo.Clear();
+        _homographCounts.Clear();
+        foreach (WordSense sense in _vocabulary.Senses)
+        {
+            var info = new SenseInfo(sense);
+            _senseInfo.Add(sense.Id, info);
+            _homographCounts.TryGetValue(info.English, out int count);
+            _homographCounts[info.English] = count + 1;
+        }
+        _cachedSelectionKey = null;
+        _eligible = Array.Empty<WordSense>();
+        _candidatesByPartOfSpeech.Clear();
+        ResetQuestionSearch();
+    }
+
+    private void EnsureSelectionCache(StudyState state)
+    {
+        string key = state.NewWordSeed.ToString(CultureInfo.InvariantCulture) + ":" +
+            string.Join("\u001f", state.Packs.OrderBy(value => value, StringComparer.Ordinal));
+        if (_cachedSelectionKey == key) return;
+        var selected = new HashSet<string>(state.Packs, StringComparer.Ordinal);
+        _eligible = _vocabulary.Senses.Where(sense => sense.PackIds.Any(selected.Contains))
+            .OrderBy(sense => sense.Id, StringComparer.Ordinal).ToArray();
+        Shuffle(_eligible, new Random(state.NewWordSeed));
+        _candidatesByPartOfSpeech.Clear();
+        foreach (var group in _eligible.GroupBy(sense => _senseInfo[sense.Id].PartOfSpeech, StringComparer.Ordinal))
+            _candidatesByPartOfSpeech.Add(group.Key, group.ToArray());
+        _cachedSelectionKey = key;
+        ResetQuestionSearch();
+    }
+
+    private void ResetQuestionSearch()
+    {
+        _unusableTargets.Clear();
+        _retryQuestionAtUtc = DateTime.MinValue;
+        _retryUnusableTargets = false;
+        _questionAvailabilityMessage = "等待自动作战中的出题机会。";
+    }
+
+    private static void Shuffle<T>(T[] values, Random random)
+    {
+        for (int index = values.Length - 1; index > 0; index--)
+        {
+            int chosen = random.Next(index + 1);
+            T temporary = values[index]; values[index] = values[chosen]; values[chosen] = temporary;
+        }
+    }
+
+    private bool Related(WordSense left, WordSense right)
+    {
+        if (left.Id == right.Id) return true;
+        SenseInfo a = _senseInfo[left.Id], b = _senseInfo[right.Id];
+        if (a.EnglishPhrase.Contains(b.EnglishPhrase) || b.EnglishPhrase.Contains(a.EnglishPhrase) ||
+            (a.SampleGroups & b.SampleGroups) != 0 || a.ConflictKeys.Overlaps(b.ConflictKeys))
+            return true;
+        if (a.Chinese.Length != 0 && b.Chinese.Length != 0 &&
+            (a.Chinese.Contains(b.Chinese) || b.Chinese.Contains(a.Chinese) ||
+             a.FullGloss.Contains(b.Chinese) || b.FullGloss.Contains(a.Chinese)))
+            return true;
+        return a.Meanings.Overlaps(b.Meanings);
+    }
+
+    private sealed class SenseInfo
+    {
+        internal SenseInfo(WordSense sense)
+        {
+            English = sense.NormalizedEnglish;
+            EnglishPhrase = " " + English + " ";
+            Chinese = sense.NormalizedChinese;
+            FullGloss = Vocabulary.Normalize(sense.FullGloss ?? sense.Chinese);
+            PartOfSpeech = Vocabulary.Normalize(sense.PartOfSpeech).TrimEnd('.');
+            if (PartOfSpeech == "vt" || PartOfSpeech == "vi") PartOfSpeech = "v";
+            ConflictKeys = new HashSet<string>(sense.ConflictKeys, StringComparer.Ordinal);
+            Meanings = new HashSet<string>(Regex.Split(Chinese + ";" + FullGloss, @"[、，；,;/／（）()\r\n]")
+                .Select(term => Regex.Replace(term.Trim(), @"^(?:[a-z]{1,8}\.\s*)+", ""))
+                .Where(term => term.Length != 0), StringComparer.Ordinal);
+            for (int index = 0; index < RelatedSampleIds.Length; index++)
+                if (RelatedSampleIds[index].Intersect(sense.SourceIds, StringComparer.Ordinal).Any())
+                    SampleGroups |= 1 << index;
+        }
+        internal readonly string English, EnglishPhrase, Chinese, FullGloss, PartOfSpeech;
+        internal readonly HashSet<string> ConflictKeys, Meanings;
+        internal readonly int SampleGroups;
+    }
+
+    private string ResolveSenseId(string id)
+    {
+        var visited = new HashSet<string>(StringComparer.Ordinal);
+        while (visited.Add(id) && _vocabulary.LegacyIdMap.TryGetValue(id, out string replacement) && replacement != id)
+            id = replacement;
+        return id;
+    }
+
+    private bool RepairState(StudyState state)
+    {
+        if (state.SchemaVersion > CurrentStateSchema)
+            throw new InvalidDataException("学习记录来自更新版本，请使用对应新版程序打开，原记录未修改。");
+        bool changed = state.SchemaVersion != CurrentStateSchema;
+        state.SchemaVersion = CurrentStateSchema;
+        if (state.NewWordSeed == 0)
+        {
+            state.NewWordSeed = _random.Next(1, int.MaxValue);
+            changed = true;
+        }
+        var installed = new HashSet<string>(_vocabulary.Packs.Select(pack => pack.Key), StringComparer.Ordinal);
+        string[] selected = state.Packs.Where(installed.Contains).Distinct(StringComparer.Ordinal).ToArray();
+        if (selected.Length == 0)
+        {
+            string? fallback = installed.Contains("cet4") ? "cet4"
+                : _vocabulary.Packs.FirstOrDefault(pack => pack.Count > 0)?.Key ?? _vocabulary.Packs.FirstOrDefault()?.Key;
+            selected = fallback == null ? Array.Empty<string>() : new[] { fallback };
+        }
+        if (!state.Packs.SequenceEqual(selected))
+        {
+            state.Packs = selected;
+            changed = true;
+        }
+        var migrated = new Dictionary<string, LearningProgress>(StringComparer.Ordinal);
+        foreach (var pair in state.Progress)
+        {
+            string id = ResolveSenseId(pair.Key);
+            changed |= id != pair.Key;
+            if (migrated.TryGetValue(id, out LearningProgress existing))
+            {
+                // Two explicitly mapped histories combine counts, but retain the more
+                // conservative streak and earlier due date rather than invent mastery.
+                migrated[id] = new LearningProgress(SaturatingAdd(existing.Attempts, pair.Value.Attempts),
+                    SaturatingAdd(existing.Errors, pair.Value.Errors), Math.Min(existing.ConsecutiveCorrect, pair.Value.ConsecutiveCorrect),
+                    existing.DueUtc < pair.Value.DueUtc ? existing.DueUtc : pair.Value.DueUtc);
+                changed = true;
+            }
+            else migrated.Add(id, pair.Value);
+        }
+        if (changed) state.Progress = migrated;
+        return changed;
+    }
+
+    private static int SaturatingAdd(int left, int right) => (int)Math.Min(int.MaxValue, (long)left + right);
 
     private FrameResult Publish(FrameObservation frame, int added, int? highest, string reason, bool pending)
     {
@@ -527,7 +789,8 @@ public sealed class StudyEngine : IDisposable
 
         using var file = File.OpenRead(_statePath);
         if (_serializer.ReadObject(file) is not StudyState state || state.Debt < 0 || state.Packs == null ||
-            state.Packs.Length == 0 || state.Progress == null || state.LatestRoundByMatch == null ||
+            state.Progress == null || state.Progress.Any(pair => pair.Value == null || pair.Value.Attempts < 0 || pair.Value.Errors < 0 ||
+                pair.Value.Errors > pair.Value.Attempts || pair.Value.ConsecutiveCorrect < 0) || state.LatestRoundByMatch == null ||
             state.HighestByRound == null || state.CollapsedRounds == null || (state.Question != null &&
             (state.Debt == 0 || state.Question.Options?.Length != 4 || state.Question.CorrectIndex is < 0 or > 3)))
             throw new InvalidDataException("学习状态缺失或损坏。为保留漏怪去重记录，请先检查学习数据目录。");
@@ -541,6 +804,11 @@ public sealed class StudyEngine : IDisposable
             throw new ObjectDisposedException(nameof(StudyEngine));
         StudyState next = _state.Copy();
         change(next);
+        CommitState(next);
+    }
+
+    private void CommitState(StudyState next)
+    {
         string temporary = _statePath + ".new";
         try
         {
@@ -565,6 +833,8 @@ public sealed class StudyEngine : IDisposable
     [DataContract]
     private sealed class StudyState
     {
+        [DataMember] public int SchemaVersion { get; set; } = CurrentStateSchema;
+        [DataMember] public int NewWordSeed { get; set; }
         [DataMember] public int Debt { get; set; }
         [DataMember] public Question? Question { get; set; }
         [DataMember] public string[] Packs { get; set; } = new[] { "cet4" };
@@ -577,6 +847,8 @@ public sealed class StudyEngine : IDisposable
 
         public StudyState Copy() => new StudyState
         {
+            SchemaVersion = SchemaVersion,
+            NewWordSeed = NewWordSeed,
             Debt = Debt,
             Question = Question,
             Packs = Packs,

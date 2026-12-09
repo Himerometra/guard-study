@@ -1,0 +1,43 @@
+{
+  "repository": "https://github.com/skywind3000/ECDICT",
+  "commit": "39cfb9672c0906b63569e0453c2e6abfb9ab182a",
+  "files": [
+    {
+      "file": "ecdict.csv",
+      "url": "https://raw.githubusercontent.com/skywind3000/ECDICT/39cfb9672c0906b63569e0453c2e6abfb9ab182a/ecdict.csv",
+      "bytes": 66009548,
+      "sha256": "d1ecbdf9ee2b920afb6f430ca6b6bb9f559588cf0dff86e04bd255f9390843cc"
+    },
+    {
+      "file": "LICENSE",
+      "url": "https://raw.githubusercontent.com/skywind3000/ECDICT/39cfb9672c0906b63569e0453c2e6abfb9ab182a/LICENSE",
+      "bytes": 1063,
+      "sha256": "f8552dd246f61a4e064569eae6194a01c6b3d63b03bf27c6ca863593c549ed0f"
+    },
+    {
+      "file": "README.md",
+      "url": "https://raw.githubusercontent.com/skywind3000/ECDICT/39cfb9672c0906b63569e0453c2e6abfb9ab182a/README.md",
+      "bytes": 18414,
+      "sha256": "0c3f95fc7e15f7eccf65feedb58ba3ebace1fe7b7cbdd1af60c9ace4cef9094b"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceRowCount": 770611,
+  "sourceRowsSelected": 7836,
+  "sourceTagCounts": {
+    "cet4": 3849,
+    "cet6": 5407,
+    "ky": 4801,
+    "ielts": 5040
+  },
+  "subset": {
+    "file": "ecdict-exam-subset.csv.gz",
+    "sha256": "cb37782f6c44c651162a91f2bf8bb279a62553342036eba50def711084277740",
+    "uncompressedSha256": "feb82df60bede93983e2cdc8bc1862f7c77757fcdf78f237329cd00e8251fdaf",
+    "bytes": 915411,
+    "uncompressedBytes": 2229439,
+    "rule": "tag.split() intersects {cet4,cet6,ky,ielts}; all original columns; source order preserved"
+  },
+  "license": "MIT",
+  "provenanceNote": "Upstream README documents multiple historical dictionaries, word lists, and scraped phonetic sources. The project-level MIT notice is preserved; it does not independently establish rights to every historical third-party contribution."
+}

@@ -141,11 +141,13 @@ namespace GuardStudy.Desktop
             {
                 shown = question;
                 prompt.Text = question.Prompt;
+                int headingLength = question.Prompt.Split('\n')[0].Length;
+                prompt.FontSize = headingLength > 28 ? 17 : headingLength > 18 ? 21 : 27;
                 prompt.ToolTip = question.Prompt;
                 direction.Text = question.Direction == QuestionDirection.ChineseToEnglish ? "中文 → 英文" : "英文 → 中文";
                 for (int i = 0; i < Options.Length; i++)
                 {
-                    var label = Ui.Text(question.Options[i], 15);
+                    var label = Ui.Text(question.Options[i], question.Options[i].Length > 28 ? 13 : 15);
                     label.MaxHeight = 39;
                     label.TextTrimming = TextTrimming.CharacterEllipsis;
                     Options[i].Content = label;

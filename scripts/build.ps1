@@ -27,10 +27,21 @@ $captureBuild = Join-Path $PSScriptRoot 'build-capture.ps1'
 if (Test-Path -LiteralPath $captureBuild) { & $captureBuild -OutputDirectory $release }
 & (Join-Path $PSScriptRoot 'build-ocr.ps1') -OutputDirectory $release
 Copy-Item -LiteralPath (Join-Path $ProjectRoot 'src\App.config') -Destination "$exe.config" -Force
-foreach ($item in 'wordlists','replays','README.md') {
+foreach ($item in 'wordlists','replays','docs','README.md','RELEASE_NOTES.md') {
     $path = Join-Path $ProjectRoot $item
     if (Test-Path -LiteralPath $path) { Copy-Item -LiteralPath $path -Destination $release -Recurse -Force }
 }
+$fixtures = Join-Path $ProjectRoot 'tests\fixtures'
+if (Test-Path -LiteralPath $fixtures) {
+    $testFolder = Join-Path $release 'tests'
+    New-Item -ItemType Directory -Path $testFolder -Force | Out-Null
+    Copy-Item -LiteralPath $fixtures -Destination $testFolder -Recurse -Force
+}
+Copy-Item -LiteralPath (Join-Path $ProjectRoot 'installer\RunSelfTest.cmd') -Destination (Join-Path $release 'RunSelfTest.cmd') -Force
+Copy-Item -LiteralPath (Join-Path $ProjectRoot 'docs\USER_GUIDE.md') -Destination (Join-Path $release '使用说明.md') -Force
+$installerDocs = Join-Path $release 'installer'
+New-Item -ItemType Directory -Path $installerDocs -Force | Out-Null
+Copy-Item -LiteralPath (Join-Path $ProjectRoot 'installer\README.md') -Destination $installerDocs -Force
 if ($Zip) {
     $zipItems = Get-ChildItem -LiteralPath $release | Where-Object Name -notin 'data','data-test'
     Compress-Archive -LiteralPath $zipItems.FullName -DestinationPath (Join-Path $ProjectRoot "dist\$ReleaseName.zip") -Force

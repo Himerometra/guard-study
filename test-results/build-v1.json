@@ -1,0 +1,72 @@
+{
+  "version": "1.0.0",
+  "target": "Windows x64, .NET Framework 4.8",
+  "build_host": "linux",
+  "compiler": "Microsoft.Net.Compilers.Toolset 4.12.0",
+  "reference_assemblies": "Microsoft.NETFramework.ReferenceAssemblies.net48 1.0.3",
+  "native_source_archive": {
+    "path": "portable/卫戍补课-多人观战-portable.zip",
+    "sha256": "045806d6d50c1f53fe103abf73f1ac86c50f71587bc1f11d0661a158b9ecc1a1"
+  },
+  "native_libraries": [
+    {
+      "file": "GuardStudy.Capture.dll",
+      "sha256": "273ba7869c1ce7e5d4fc78586532122455569194139a415b97ccad816bd3bfd7",
+      "architecture": "AMD64"
+    },
+    {
+      "file": "GuardStudy.Ocr.dll",
+      "sha256": "326b23c067f00b8126245e17e1cecd864495f2fd1fd76a0ab8e2a4ff7f527018",
+      "architecture": "AMD64"
+    }
+  ],
+  "application": {
+    "file": "卫戍补课.exe",
+    "sha256": "2e52c5fda86e270adfff4c8b63968faa85c5d9f187c2a086e0e70d56e0a7a093",
+    "pe_machine": "AMD64"
+  },
+  "source_hashes": {
+    "src/Acceptance/CoreChecks.cs": "2a45b48885f9c2257d9d4173311418791eeddb6bc2d9a92a9d7df608b31bb57a",
+    "src/Acceptance/MultiplayerLedgerChecks.cs": "933709f740c80e01780e7325409ae025bb678d6bfd67995e7917e54b7e81c6e7",
+    "src/Acceptance/MultiplayerOwnershipChecks.cs": "b9b24915ebc7cbc8dd7f04bbc34b513f33f03a244b0772ba568b40fc1a7f7bf9",
+    "src/Acceptance/OverlayStabilityChecks.cs": "4e97b3f42b11d5fb8699ff49618ad2b6244de264f96e5881160fd42b4fd76843",
+    "src/Acceptance/StrongholdAutoChecks.cs": "f344295ae3a6ac501e39d81a59f6458ffe6456526188f1dc21459618a0f4d45f",
+    "src/Acceptance/VisionChecks.cs": "208bd9b5f7a92a3dce8d42225a474fafe7b951ae32197aa741eea3dccb1a6b7c",
+    "src/Acceptance/VocabularyPackChecks.cs": "b9e420b817c63a619f64ff5b7be53d6c44ff6ab3ace717b0b8b6748fd7a64df3",
+    "src/Core/StudyEngine.cs": "2be72e8bd7689e5f75237cf53ef6b9d8674c508b5abcd50ba57ba25b2ca345c6",
+    "src/Core/Vocabulary.cs": "e20a00acef474384c61a4690edf8cb4893c87a3a5a9e715753c026d7534ca61b",
+    "src/Desktop/Acceptance.cs": "4ae3112dee070186e6de0adceb9b25b1348838df5983a52c021eaa30a62217ea",
+    "src/Desktop/CardWindow.cs": "42460922e77b73ff3c869b1617b0b736aea7901c3d2a873740dc2c571f5564b9",
+    "src/Desktop/DeskWindow.cs": "d429da26b05992fcb1435ac68992b3c7f2ffbba125ce2a90038000f42676b975",
+    "src/Desktop/OverlayStability.cs": "e6f83baf6aa3bbb48addc4f36b92406b0e8153be0e382ba57f04683a63ad73dc",
+    "src/Desktop/Program.cs": "f90a9ba636ff40a1142c2692aad547734e2c0553a9f4e16d622d86821da63ce3",
+    "src/Desktop/Replay.cs": "34215eee2177ad861d939f40e5101402147e87c806fb538ceca2d277ccc5f645",
+    "src/Desktop/TargetWindowEvents.cs": "489d9a7f0efa8e60392546fb3cf89b5fa69853da05439549975b14e192637db6",
+    "src/Desktop/Ui.cs": "c86582ae3e49ba350e532366241c0b920b50685b72f78ed787d0932c7630a494",
+    "src/Vision/CalibrationWindow.cs": "cfef4bcff8e877c89c1b17625969b751a398aae6f6676ede3ee5dbb2339466d4",
+    "src/Vision/GameWindows.cs": "ee92974aa206eab6f8ed70e04b2820e6a4032c11a64e40f7099baecef1b9fe5c",
+    "src/Vision/HudDigits.cs": "5e71149a31c76603d7db4ab98ee56ddf1e2fe2d49d7318d5dc2b6b211551f3bf",
+    "src/Vision/MultiplayerOwnership.cs": "cff34c705e26a17a5105a4044f1f3c7e8d78561bcd00af3741a037adb5a240f2",
+    "src/Vision/ScreenOcr.cs": "a572a89352acfe98512b0bd0a7421cd392c4743b8bf48e65c64d838883db7d5a",
+    "src/Vision/StrongholdAutoVision.cs": "9eff8f436a7f4fcb73fe53896f4eabdd53d368d796044f7814ec797417fb9643",
+    "src/Vision/StrongholdMultiplayerVision.cs": "ba863a3f2b7d21425575d2a8b92546b858a663c82ef2950614787fa7a00eb859",
+    "src/Vision/VideoReplay.cs": "85cffd5e0372eb74380e7e885c54d294cd9381357d2a00ae7fd810670ae29c7b",
+    "src/Vision/VisionProfile.cs": "82b846eef39ef3ab765df6ea7680758173e517f2b9f0e880b29cb9e8627ff733",
+    "src/Vision/VisionRecognizer.cs": "caeefcc681055d2fc9e9a4d707e55cf192c678f622050bd848104a9ed5b174f6"
+  },
+  "artifacts": [
+    {
+      "file": "GuardStudy-1.0.0-Portable.zip",
+      "sha256": "e4e524d8fda2f57c5117668a78352348e7f7efd2a1c0aee7c944fdfd7ef9c926",
+      "bytes": 4641534
+    },
+    {
+      "file": "GuardStudy-1.0.0-Setup.exe",
+      "sha256": "8528a09cc8228e07f8c8683cdaf6546401cc638e15a773f9fb999c5cb5ac532d",
+      "bytes": 2178696,
+      "pe_machine": "I386"
+    }
+  ],
+  "runtime_validation": "Compilation and PE inspection only; Windows UI/installer execution requires Windows.",
+  "user_data_in_payload": false
+}

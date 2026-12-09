@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "generatorVersion": "1.0.0",
+  "sourceRevision": "39cfb9672c0906b63569e0453c2e6abfb9ab182a",
+  "fullSourceSha256": "d1ecbdf9ee2b920afb6f430ca6b6bb9f559588cf0dff86e04bd255f9390843cc",
+  "sourceRows": 770611,
+  "sourceSubsetRows": 7836,
+  "availableUniqueLemmas": 7801,
+  "availableUniqueSenses": 11114,
+  "excludedUniqueLemmas": 35,
+  "packReports": {
+    "cet4": {
+      "title": "大学英语四级",
+      "sourceTag": "cet4",
+      "sourceRecords": 3849,
+      "records": 5789,
+      "lemmas": 3845,
+      "senses": 5789,
+      "excluded": 4,
+      "sourcePhrases": 0,
+      "excludedWords": [
+        "B.C.",
+        "internet",
+        "P.M.",
+        "reflexion"
+      ],
+      "ignoredGlossLines": 1599,
+      "ignoredGlossReasons": {
+        "specialist_supplement_preserved_in_details": 1574,
+        "unparsed_pos_or_morphology_only": 25
+      },
+      "files": {
+        "manifest.json": {
+          "sha256": "93d66174f986c46674e3d831b4604d7ee1d78a6b0f768a2b0fe914b6921fde0c",
+          "bytes": 729
+        },
+        "words.csv": {
+          "sha256": "29a6fdcfbbbdfc3d366c4300b44b0100473b04306706811771f015163c996d58",
+          "bytes": 490871
+        },
+        "details.json": {
+          "sha256": "904837284f363e3fc0dafcabd1a61533c24deb444c9ecc0bf4e57e347f6cc1fd",
+          "bytes": 2455850
+        }
+      }
+    },
+    "cet6": {
+      "title": "大学英语六级",
+      "sourceTag": "cet6",
+      "sourceRecords": 5407,
+      "records": 7800,
+      "lemmas": 5400,
+      "senses": 7800,
+      "excluded": 7,
+      "sourcePhrases": 0,
+      "excludedWords": [
+        "antisocial",
+        "attent",
+        "crippling",
+        "funding",
+        "grants",
+        "rainforest",
+        "reflexion"
+      ],
+      "ignoredGlossLines": 2304,
+      "ignoredGlossReasons": {
+        "specialist_supplement_preserved_in_details": 2279,
+        "unparsed_pos_or_morphology_only": 25
+      },
+      "files": {
+        "manifest.json": {
+          "sha256": "e123acca8bbf4db2d3b7e9142c727eeb702602a6dc9e06d3a126ede3f57fd20f",
+          "bytes": 729
+        },
+        "words.csv": {
+          "sha256": "773a7f7fe04639bf6e4fc43e25062a446c1d3f8c587f5f1dbd8ca78aad2a58fc",
+          "bytes": 666680
+        },
+        "details.json": {
+          "sha256": "3fcdb5a32c6353f64fe03c3c06dfdcfe7e67e2782bfb1eb671052eb25fef871f",
+          "bytes": 3229115
+        }
+      }
+    },
+    "kaoyan": {
+      "title": "考研英语",
+      "sourceTag": "ky",
+      "sourceRecords": 4801,
+      "records": 7210,
+      "lemmas": 4795,
+      "senses": 7210,
+      "excluded": 6,
+      "sourcePhrases": 0,
+      "excludedWords": [
+        "bipedal",
+        "cyberspace",
+        "emerging",
+        "internet",
+        "laptop",
+        "TV"
+      ],
+      "ignoredGlossLines": 1993,
+      "ignoredGlossReasons": {
+        "specialist_supplement_preserved_in_details": 1968,
+        "unparsed_pos_or_morphology_only": 25
+      },
+      "files": {
+        "manifest.json": {
+          "sha256": "f71a79013d12eb57b1047003405b1f2e5335aa34c1276d6a25ce06a0be3afee5",
+          "bytes": 729
+        },
+        "words.csv": {
+          "sha256": "809f26e150b47b4db6f7ed0db41134c41a17836a36ad4f039d84c3324bf5afb7",
+          "bytes": 612174
+        },
+        "details.json": {
+          "sha256": "899d09028c61f7f9b3e4da263c304a90512e3bdf6ebc9b5ab0307d6dc79641d0",
+          "bytes": 3025944
+        }
+      }
+    },
+    "ielts": {
+      "title": "雅思备考",
+      "sourceTag": "ielts",
+      "sourceRecords": 5040,
+      "records": 7304,
+      "lemmas": 5017,
+      "senses": 7304,
+      "excluded": 23,
+      "sourcePhrases": 2,
+      "excludedWords": [
+        "accountants",
+        "approaches",
+        "booklist",
+        "cola",
+        "countries",
+        "crops",
+        "drop-out",
+        "flowers",
+        "fund-raising",
+        "grants",
+        "hard-working",
+        "higher",
+        "hiring",
+        "internet",
+        "low-risk",
+        "mathematic",
+        "online",
+        "processing",
+        "recycling",
+        "stronger",
+        "TV",
+        "water-proof",
+        "wollongong"
+      ],
+      "ignoredGlossLines": 2056,
+      "ignoredGlossReasons": {
+        "specialist_supplement_preserved_in_details": 2029,
+        "unparsed_pos_or_morphology_only": 27
+      },
+      "files": {
+        "manifest.json": {
+          "sha256": "84c97646508975c3ba805f845d3c9ab0212304bb5cea9db04a16d46b5c35eb3e",
+          "bytes": 709
+        },
+        "words.csv": {
+          "sha256": "df04fa761b9389114eb1682a063d8173120adf64a1a5f0116eb07f7f72f3785a",
+          "bytes": 623948
+        },
+        "details.json": {
+          "sha256": "41470e706fbe17229b6c70da778aba385f5b00a177c8d6a6927804aa95c8a810",
+          "bytes": 3048213
+        }
+      }
+    }
+  },
+  "lemmaOverlap": {
+    "cet4": {
+      "cet4": 3845,
+      "cet6": 3450,
+      "kaoyan": 3424,
+      "ielts": 2145
+    },
+    "cet6": {
+      "cet4": 3450,
+      "cet6": 5400,
+      "kaoyan": 4112,
+      "ielts": 3041
+    },
+    "kaoyan": {
+      "cet4": 3424,
+      "cet6": 4112,
+      "kaoyan": 4795,
+      "ielts": 3056
+    },
+    "ielts": {
+      "cet4": 2145,
+      "cet6": 3041,
+      "kaoyan": 3056,
+      "ielts": 5017
+    }
+  },
+  "senseOverlap": {
+    "cet4": {
+      "cet4": 5789,
+      "cet6": 5195,
+      "kaoyan": 5303,
+      "ielts": 3342
+    },
+    "cet6": {
+      "cet4": 5195,
+      "cet6": 7800,
+      "kaoyan": 6221,
+      "ielts": 4568
+    },
+    "kaoyan": {
+      "cet4": 5303,
+      "cet6": 6221,
+      "kaoyan": 7210,
+      "ielts": 4641
+    },
+    "ielts": {
+      "cet4": 3342,
+      "cet6": 4568,
+      "kaoyan": 4641,
+      "ielts": 7304
+    }
+  },
+  "identityPolicy": "ecdict- + first 40 hex SHA256(NFKC(trim/collapse-space/lower(lemma)) + U+001F + normalized POS); independent of pack and gloss",
+  "meaningPolicy": "One general study sense per lemma + POS; merge vt/vi as v., a. as adj.; preserve all original gloss lines in details; retain first up to three complete Chinese alternatives fitting 36 characters, falling back to one untruncated meaning <=100 characters.",
+  "meaningChangePolicy": "Spelling/format/wording edits retain ID. A materially different main meaning requires a new explicit sense ID and migration decision; do not silently replace the tested meaning under an existing ID.",
+  "limitations": [
+    "These counts are ECDICT tag-based selections, not completeness claims about an official current-year exam syllabus.",
+    "Lemmas are normalized source headwords, not automatically lemmatized word families; inflected forms can remain separate headwords.",
+    "Full glosses retain source errors and specialist supplements; machine conversion is not a complete human lexicographic review.",
+    "Conflict keys suppress exact normalized Chinese meaning overlaps, but cannot prove the absence of every semantic synonym.",
+    "Contexts are intentionally empty: no fabricated example sentences or English-answer clues are introduced.",
+    "Frequency uses positive frq first, then bnc; it is a source corpus rank, not an exam frequency or difficulty level."
+  ]
+}
