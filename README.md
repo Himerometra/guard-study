@@ -29,6 +29,27 @@ Windows x64 便携背词浮窗，面向明日方舟 PC 端「卫戍协议」的�
 2. 机器需要 Windows 10 1903 或更新版本、x64，以及系统提供的 .NET Framework 4.8 或更新版本。安装器会检查系统条件，软件无管理员权限要求。
 3. 可以先打开「回放演练」，点「单步」或「自动播放」。第一步开场为零，第二步首次确认漏怪时词卡会沿右边滑入。选任意答案后继续单步，可检查新增债、失焦、休整和下一回合。回放与游戏各用自己的记录。
 
+### 交给 AI Agent 安装
+
+把下面的提示词复制给能够操作本机 Windows 的 AI Agent。需要免安装版时，把第一句改成“请把卫戍补课 1.0.0 配置为免安装版”。
+
+~~~text
+请在这台电脑上安装卫戍补课（GuardStudy）1.0.0，并核对结果。
+
+1. 确认系统是 Windows 10 1903 或更新版本、或 Windows 11，且为 x64，已安装 .NET Framework 4.8 或更新版本。需要可写的非 C 盘固定磁盘。安装使用当前用户权限。
+2. 检查 HKCU:\Software\GuardStudy 的 InstallDir，以及我指定的旧版目录。若是升级，先正常关闭旧程序，备份其中整个 data 文件夹，再使用原安装目录。全新安装优先使用 G:\guard-study，G 盘不可用时选择其他可写的非 C 盘固定磁盘上的专用目录。
+3. 按所选方式下载文件和校验清单。
+   安装版 https://github.com/Himerometra/guard-study/releases/download/v1.0.0/GuardStudy-1.0.0-Setup.exe
+   免安装版 https://github.com/Himerometra/guard-study/releases/download/v1.0.0/GuardStudy-1.0.0-Portable.zip
+   校验清单 https://github.com/Himerometra/guard-study/releases/download/v1.0.0/SHA256SUMS.txt
+   用 PowerShell 的 Get-FileHash -Algorithm SHA256 计算下载文件的哈希，核对清单中与文件名对应的一行。不一致就停止。安装器未签名。如果 Windows 阻止运行，告诉我看到的提示，由我处理。
+4. 使用图形安装界面选择目标目录，或在支持命令行时以普通用户运行以下 PowerShell。将 $setupPath 设为已校验安装器的绝对路径，$installDir 设为第 2 步确认的安装目录。/D= 参数必须放在最后，目录不加引号。
+   $process = Start-Process -FilePath $setupPath -ArgumentList "/S /D=$installDir" -Wait -PassThru
+   if ($process.ExitCode -ne 0) { throw "卫戍补课安装失败，退出码 $($process.ExitCode)" }
+   如果我指定免安装版，先完整解压核验过的 ZIP，再将其中 GuardStudy-1.0.0 文件夹内的全部内容复制到目标目录，保留原有目录结构和目标目录里的 data。
+5. 两种方式都要在目标目录核对 卫戍补课.exe、installed-files.json，以及 wordlists\packs 下 cet4、cet6、kaoyan、ielts 各自的 manifest.json。能操作桌面时打开程序，在“词库与进度”核对四套词库。最后报告安装方式、最终目录、校验结果和启动结果。遇到阻塞或没有实际启动时，注明完成到哪一步。
+~~~
+
 ## 选择游戏窗口
 
 1. 自行启动 PC 端，切换到窗口化或无边框。检测到唯一的 `Arknights`「明日方舟」窗口时，软件自动连接。也可以在「实时识别」页刷新并手动选窗口。
